@@ -19,7 +19,7 @@ A pack is `verified` only once a named native-speaking maintainer has reviewed i
 | ---- | --------- | --------- | ---------- | -------------- |
 | `de` | Deutsch   | community | Latin      | DE             |
 | `fr` | Français  | community | Latin      | FR             |
-| `hi` | हिन्दी    | community | Devanagari | IN             |
+| `hi` | हिन्दी     | community | Devanagari | IN             |
 | `es` | Español   | community | Latin      | ES             |
 | `pt` | Português | community | Latin      | BR             |
 
