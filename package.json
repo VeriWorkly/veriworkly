@@ -55,7 +55,7 @@
   "devDependencies": {
     "@types/node": "^25",
     "eslint": "^9",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.5.3",
     "prettier": "^3.9.9",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6"
@@ -65,5 +65,8 @@
     "@rolldown/binding-linux-x64-gnu": "^1.2.1",
     "@tailwindcss/oxide-linux-x64-gnu": "^4.3.3",
     "lightningcss-linux-x64-gnu": "^1.33.0"
+  },
+  "overrides": {
+    "effect": "3.22.6"
   }
 }
