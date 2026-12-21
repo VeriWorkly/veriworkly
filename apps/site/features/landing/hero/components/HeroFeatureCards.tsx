@@ -156,11 +156,11 @@ export const HeroFeatureCards = () => {
         <div className="mt-5 flex items-center justify-between rounded-2xl border border-blue-100 bg-blue-50/50 p-3.5 transition-colors group-hover:bg-blue-50 sm:mt-6 sm:p-4 dark:border-blue-500/10 dark:bg-blue-500/5 dark:group-hover:bg-blue-500/10">
           <div className="text-left">
             <div className="mb-0.5 text-[10px] font-medium tracking-wider text-gray-500 uppercase sm:text-xs dark:text-gray-400">
-              Total Views
+              Total views (example)
             </div>
 
             <div className="text-base font-bold text-blue-600 sm:text-lg dark:text-blue-400">
-              Example
+              2,405
             </div>
           </div>
 

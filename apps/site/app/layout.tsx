@@ -89,7 +89,7 @@ const personSchema = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: siteConfig.creator,
-  url: siteConfig.creatorLinks.github,
+  url: `${siteConfig.url}/about`,
   image: siteConfig.creatorLinks.avatar,
   mainEntityOfPage: `${siteConfig.url}/about`,
   jobTitle: "Founder and sole maintainer",

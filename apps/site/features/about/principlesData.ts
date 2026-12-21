@@ -18,6 +18,6 @@ export const principles = [
     // "Open-core", not "open-source": the code and resume/cover-letter templates are MIT; the AI model config and the portfolio templates (a private submodule) are not public.
     title: "Open-core, and precise about it.",
     description:
-      "Our code is MIT-licensed on GitHub, including every resume and cover letter template - you can read it, fork it, self-host it, or sell it. Two parts are not public: our AI model and prompt configuration, and the portfolio template source, which is not public yet. That is what open-core means here, and we would rather name the boundary than blur it.",
+      "Our code is MIT-licensed on GitHub, including every resume and cover letter template - you can read it, fork it, self-host it, or sell it. Two parts are not public: our AI model and prompt configuration and, for now, the portfolio template source. That is what open-core means here, and we would rather name the boundary than blur it.",
   },
 ];

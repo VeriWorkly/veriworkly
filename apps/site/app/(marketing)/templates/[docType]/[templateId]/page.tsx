@@ -35,7 +35,9 @@ function templateTitle(template: {
   const full = `${base}: Free, ATS-Friendly`;
   const room = TITLE_MAX - siteConfig.shortName.length - 3;
 
-  return full.length <= room ? full : `Free ${base}`;
+  const short = `Free ATS ${base}`;
+
+  return full.length <= room ? full : short.length <= room ? short : `Free ${base}`;
 }
 
 const DETAIL_BLOCK = "border-border mt-10 border-t pt-8";

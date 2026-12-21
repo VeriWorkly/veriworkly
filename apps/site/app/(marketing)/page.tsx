@@ -94,9 +94,8 @@ const faqPageSchema = {
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to Build an ATS Resume & Web Portfolio with VeriWorkly",
-  description:
-    "Build a professional, ATS-friendly resume in 3 steps, without signing up. These are the same 3 steps shown on the page.",
+  name: "How to Build an ATS Resume with VeriWorkly",
+  description: "Build a professional, ATS-friendly resume in 3 steps, without signing up.",
 
   step: [
     {
