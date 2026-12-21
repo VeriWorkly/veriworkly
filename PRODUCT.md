@@ -19,7 +19,7 @@ VeriWorkly is a privacy-first career workspace for building resumes, cover lette
 - Free to build and free to export, in every format (PDF, DOCX, Markdown, HTML, plain text, JSON), with no watermark and no account needed to start.
 - One Master Profile holds the career facts; every resume, cover letter and portfolio takes its own copy, so tailoring a document never rewrites the source.
 - Local-first: documents live in the browser until the user asks for something that needs the server (sync, publishing, AI).
-- Open-core: the code and every template are MIT-licensed. The one private part is the AI model and prompt configuration.
+- Open-core: the code and the resume and cover-letter templates are MIT-licensed. Two parts are private: the AI model and prompt configuration, and the portfolio template source, which is not public yet.
 - The ATS score comes from an open-source, deterministic engine (`@veriworkly/ats-engine`), not a language model.
 
 ## Operating Context

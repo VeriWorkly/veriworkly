@@ -12,10 +12,13 @@ per-directory licences, no per-file headers. If it is in the tree, MIT covers it
 That includes the parts people most often assume are held back:
 
 - All **resume and cover letter templates**.
-- All **portfolio templates**, including the ones we charge for on the hosted service —
-  Nimbus and Cipher as well as Signal and Atelier.
 - The **ATS scoring engine**, the document renderer, and the export pipeline.
 - The marketing site, the studio, the server, and the shared packages.
+
+**Portfolio templates are not public yet.** Their source (Signal, Atelier, Nimbus and
+Cipher) lives in a separate private repository that this tree only points to as a
+submodule. It is not in this repository, so this repository's `LICENSE` does not cover
+it, and you cannot get it from GitHub today.
 
 MIT grants you the right to use, copy, modify, merge, publish, distribute, sublicense,
 and **sell** all of it. There is no non-commercial carve-out and no field-of-use
@@ -46,9 +49,10 @@ are the authority, not this file.
 A fair question: if the templates are MIT, what are people paying for?
 
 They are paying for the hosted service — publishing, a subdomain, analytics, AI credits,
-the badge removed. Not for access to the design. You can take Nimbus, self-host it, and
-never pay us anything, and that is a deliberate consequence of the licence rather than
-an oversight in it.
+the badge removed. Not for access to the resume and cover letter designs, which you can
+take, self-host and never pay us anything for. That is a deliberate consequence of the
+licence rather than an oversight in it. Portfolio templates are the exception for now:
+their source is private, so today you use them through the hosted service.
 
 ## If we ever change this
 
