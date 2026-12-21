@@ -14,7 +14,7 @@ import { siteConfig } from "@/config/site";
 import { jsonLdScriptProps } from "@/utils/json-ld";
 import { organizationRef, webSiteRef } from "@/utils/schema";
 import { shareImageFor } from "@/features/templates/data/previewSizes";
-import { buildPageMetadata, fitTitle } from "@/utils/metadata";
+import { TITLE_MAX, buildPageMetadata, fitTitle } from "@/utils/metadata";
 
 import { FRAME, PageSection, TYPE } from "@/components/marketing/PageLayout";
 
@@ -22,7 +22,21 @@ import TemplatePreview from "@/features/templates/TemplatePreview";
 import TemplateCard, { templateGridClass } from "@/features/templates/TemplateCard";
 import { buildEditorUrl, buildPreviewUrl } from "@/features/templates/utils";
 
-const MORE_COUNT = 4;
+/** Carries the query ("free", "ATS") in the title; portfolio templates are not all free, so they keep the plain name. */
+function templateTitle(template: {
+  name: string;
+  documentType: string;
+  documentTypeLabel: string;
+}) {
+  const base = `${template.name} ${template.documentTypeLabel} Template`;
+
+  if (template.documentType === "portfolio-website") return base;
+
+  const full = `${base}: Free, ATS-Friendly`;
+  const room = TITLE_MAX - siteConfig.shortName.length - 3;
+
+  return full.length <= room ? full : `Free ${base}`;
+}
 
 const DETAIL_BLOCK = "border-border mt-10 border-t pt-8";
 
@@ -41,10 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return buildPageMetadata({
     path: `/templates/${docType}/${templateId}`,
-    title: fitTitle(
-      `${template.name} ${template.documentTypeLabel} Template`,
-      siteConfig.shortName,
-    ),
+    title: fitTitle(templateTitle(template), siteConfig.shortName),
     description: template.seo.description,
     ogTitle: template.seo.title,
     ogDescription: template.shortDescription,
@@ -76,9 +87,10 @@ const TemplateDetailPage = async ({ params }: PageProps) => {
   if (!docTypeData || !template) notFound();
 
   const editorUrl = buildEditorUrl(template);
-  const moreTemplates = getTemplatesByDocumentType(docType)
-    .filter((other) => other.id !== template.id)
-    .slice(0, MORE_COUNT);
+  // Every sibling, so no template depends on the hub alone for inbound links.
+  const moreTemplates = getTemplatesByDocumentType(docType).filter(
+    (other) => other.id !== template.id,
+  );
   const previewUrl = buildPreviewUrl(template);
   const isPortfolioTemplate = template.documentType === "portfolio-website";
   const designPrinciples = isPortfolioTemplate

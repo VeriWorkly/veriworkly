@@ -15,6 +15,8 @@ import { BrandAssetsSection } from "./_components/BrandAssetsSection";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/style-guide",
+  // An internal design reference with no search intent: reachable, linked from llms.txt, not indexed.
+  noIndex: true,
   title: `Design System Style Guide | ${siteConfig.shortName}`,
   description:
     "Explore the VeriWorkly design system including colors, typography, UI components, and branding guidelines.",

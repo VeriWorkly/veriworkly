@@ -33,7 +33,7 @@
     {
       "name": "Portfolio Builder & Publishing",
       "url": "https://portfolio.veriworkly.com",
-      "description": "Web portfolio builder, template catalog (Signal, Atelier, Nimbus, Cipher), subdomain publishing (*.veriworkly.com), and view analytics."
+      "description": "Web portfolio builder and template catalog (Signal, Atelier, Nimbus, Cipher). Subdomain publishing on *.veriworkly.com is not open yet: portfolios can be built and previewed, and publishing opens at launch. View analytics are part of Creator Pro."
     },
     {
       "name": "Documentation",
@@ -80,7 +80,7 @@
     },
     {
       "name": "Portfolio Builder & Subdomain Publishing",
-      "description": "Manage portfolio drafts, check subdomain availability, publish to custom subdomains, and inspect view analytics.",
+      "description": "Manage portfolio drafts, check subdomain availability, and inspect view analytics. Not open yet: publishing to a subdomain opens at launch; until then /portfolios/publish answers 403 in production.",
       "endpoints": [
         "/api/v1/portfolios/me",
         "/api/v1/portfolios/publish",
@@ -99,7 +99,7 @@
     },
     {
       "name": "Billing & AI Credit Wallet",
-      "description": "Inspect credit wallet balance, manage subscriptions, and initiate Dodo Payments checkout sessions.",
+      "description": "Inspect credit wallet balance and subscriptions. Not open yet: payments are closed, so checkout cannot be completed and /billing/checkout answers 403 (PAYMENTS_DISABLED) in production. See https://veriworkly.com/pricing.md.",
       "endpoints": ["/api/v1/billing/me", "/api/v1/billing/credits", "/api/v1/billing/checkout"]
     },
     {

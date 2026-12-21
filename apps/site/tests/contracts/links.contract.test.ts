@@ -50,11 +50,14 @@ function matchesRoute(path: string) {
 
 const isPublicFile = (path: string) => existsSync(join(root, "public", path));
 
-async function loadRedirects() {
+async function loadAllRedirects() {
   const { default: config } = await import("@/next.config");
-  const redirects = await config.redirects!();
 
-  return redirects.filter((redirect) => !redirect.source.includes(":"));
+  return config.redirects!();
+}
+
+async function loadRedirects() {
+  return (await loadAllRedirects()).filter((redirect) => !redirect.source.includes(":"));
 }
 
 const HREF = /\bhref(?:=|:)\s*["'](\/[^"'#?\s]*)/g;
@@ -103,9 +106,14 @@ describe("internal links", () => {
 
 describe("redirects", () => {
   it("cover every path the Search Console 404 report listed", async () => {
-    const sources = (await loadRedirects()).map((redirect) => redirect.source);
+    const sources = (await loadAllRedirects()).map((redirect) => redirect.source);
 
-    for (const path of KNOWN_INBOUND_404S) expect(sources, path).toContain(path);
+    // "/blog/:path*" also matches "/blog" itself.
+    for (const path of KNOWN_INBOUND_404S)
+      expect(
+        sources.some((source) => source === path || source === `${path}/:path*`),
+        path,
+      ).toBe(true);
   });
 
   it("send every static source to an external URL or an existing page", async () => {

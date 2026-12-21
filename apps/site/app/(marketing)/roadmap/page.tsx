@@ -57,15 +57,18 @@ const RoadmapPage = async () => {
     "@type": "CollectionPage",
     name: `Product Roadmap: AI Career Builder Updates | ${siteConfig.shortName}`,
     url: pageUrl,
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: allItems.map((item, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: item.title,
-        url: `${siteConfig.url}/roadmap/${item.id}`,
-      })),
-    },
+    // No empty ItemList when the API returned nothing.
+    ...(allItems.length > 0 && {
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: allItems.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.title,
+          url: `${siteConfig.url}/roadmap/${item.id}`,
+        })),
+      },
+    }),
   };
 
   return (

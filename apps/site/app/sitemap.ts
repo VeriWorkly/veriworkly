@@ -125,12 +125,6 @@ const publicRoutes = [
     priority: 0.75,
   },
 
-  {
-    url: `${siteConfig.url}/style-guide`,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  },
-
   // Only pages that state their own date carry lastmod: one that moves every deploy teaches Google to ignore it.
   {
     url: `${siteConfig.url}/privacy`,

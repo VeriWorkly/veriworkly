@@ -123,15 +123,18 @@ const ChangelogPage = async ({ searchParams }: ChangelogPageProps) => {
 
     url: pageUrl,
 
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: data.entries.map((entry, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: `v${entry.version} - ${entry.title}`,
-        url: `${pageUrl}/${entry.id}`,
-      })),
-    },
+    // No empty ItemList when the API returned nothing.
+    ...(data.entries.length > 0 && {
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: data.entries.map((entry, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: `v${entry.version} - ${entry.title}`,
+          url: `${pageUrl}/${entry.id}`,
+        })),
+      },
+    }),
   };
 
   return (
