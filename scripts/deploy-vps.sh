@@ -20,8 +20,10 @@ npm ci --legacy-peer-deps
 # Before a restart, refuse to ship pages whose base URL fell back to localhost (the URL is baked in
 # at build time). CI builds with localhost on purpose, so this check lives here, not in next.config.
 check_urls() {
-  if grep -rqs --include='*.html' 'http://localhost' "apps/$1/.next/server/app"; then
-    echo "apps/$1: built HTML contains http://localhost; set the production URL in apps/$1/.env" >&2
+  # Only the base-URL tags: docs pages mention http://localhost on purpose (local setup).
+  if grep -rqs --include='*.html' -e 'rel="canonical" href="http://localhost' \
+    -e 'property="og:url" content="http://localhost' "apps/$1/.next/server/app"; then
+    echo "apps/$1: built canonical or og:url is http://localhost; set the production URL in apps/$1/.env" >&2
     exit 1
   fi
 }
