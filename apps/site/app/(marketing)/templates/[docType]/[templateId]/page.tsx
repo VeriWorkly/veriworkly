@@ -35,7 +35,7 @@ function templateTitle(template: {
   const full = `${base}: Free, ATS-Friendly`;
   const room = TITLE_MAX - siteConfig.shortName.length - 3;
 
-  const short = `Free ATS ${base}`;
+  const short = /\bATS\b/.test(template.name) ? `Free ${base}` : `Free ATS ${base}`;
 
   return full.length <= room ? full : short.length <= room ? short : `Free ${base}`;
 }
