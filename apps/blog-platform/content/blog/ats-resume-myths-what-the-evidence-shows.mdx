@@ -30,9 +30,9 @@ faq:
       parse as blank. Confirm by opening the file and selecting your text.
   - question: What actually gets my resume rejected?
     answer: >-
-      Three things, in order of frequency: failing a knockout question on hard
-      requirements, losing a volume race where roughly 3% of applicants reach an
-      interview, and failing the 7.4-second human scan. Parsing failures are real
+      Three things: failing a knockout question on hard requirements, losing a
+      volume race where roughly 3% of applicants reach an interview (a vendor
+      estimate, not a measurement), and failing the 7.4-second human scan. Parsing failures are real
       but rank a distant fourth.
   - question: Should I stuff my resume with keywords to beat the ATS?
     answer: >-
@@ -107,7 +107,7 @@ Job applications rose [more than 45% year over year, running near 11,000 per min
 
 Source: [job search statistics, 2026](https://resumegenius.com/blog/job-hunting/job-search-statistics)
 
-A note on that source, since this article is about unsourced statistics. The aggregation above is published by a resume company, and the underlying per-year methodology is not disclosed. Treat the trend as well corroborated and the individual figures as approximate. The direction is independently supported by [Greenhouse's 2024 State of Job Hunting report](https://www.greenhouse.com/blog/greenhouse-2024-state-of-job-hunting-report), a survey of 2,500 workers across three countries, which found 38% of job seekers now mass-apply and 57% attributing intensified competition to AI.
+A note on that source, since this article is about unsourced statistics. The aggregation above is published by a resume company, and the underlying per-year methodology is not disclosed. Treat the individual figures, including the ~3%, as a vendor aggregate with no published methodology: an order of magnitude, not a measurement. The direction is independently supported by [Greenhouse's 2024 State of Job Hunting report](https://www.greenhouse.com/blog/greenhouse-2024-state-of-job-hunting-report), a survey of 2,500 workers across three countries, which found 38% of job seekers now mass-apply and 57% attributing intensified competition to AI.
 
 Roughly one applicant in thirty-three now gets an interview. That collapse is not caused by parsing failures. It is caused by everyone applying to everything, because AI made applying nearly free.
 
@@ -154,7 +154,7 @@ This is a real failure mode with a real cause. Some resume tools generate PDFs b
 
 **"Keyword stuffing beats the filter."** It does the opposite. Systems flag unnatural term density, and more importantly a human reads the document immediately afterward and sees the padding. You are optimizing for a gate at the cost of the person behind it.
 
-**"Never use two columns."** Overstated. Modern parsers handle standard two-column layouts. The genuine risk is putting contact information in a header region, or using tables to structure the entire page. A conventional sidebar with skills is not the problem it was in 2015.
+**"Never use two columns."** Overstated as a rule, but not baseless. Many modern parsers cope with simple columns, yet the read order can still scramble, which is why our own engine flags them ([see the columns rule](/ats-friendly-resume-format)). The bigger risks are contact information in a header region and tables that structure the entire page. If you keep a sidebar, check that the text pastes out in order.
 
 **"Creative formatting gets you rejected."** Context-dependent. For a design role, a portfolio-grade resume is expected. For a corporate application through a large ATS, conventional structure is safer. Match the artifact to the channel rather than following a universal rule.
 
@@ -167,7 +167,7 @@ A short, ordered list. Roughly descending by impact:
 1. **Answer knockout questions carefully.** This is the only place true auto-rejection happens.
 2. **Apply to fewer roles, properly.** With interview rates near 3% on the vendor figures above, a few deliberate applications are worth more than many careless ones. [The volume math](/how-many-jobs-should-you-apply-to) is worth running once.
 3. **Front-load the six scanned elements.** Name, titles, companies, dates, education: instantly findable.
-4. **Confirm your text is selectable.** Ten seconds. Catches [the one parsing failure that genuinely zeroes you out](/why-some-resume-pdfs-parse-as-blank).
+4. **Confirm your text is selectable.** Ten seconds. Catches [the one parsing failure that returns an empty document](/why-some-resume-pdfs-parse-as-blank).
 5. **Mirror the job description's real language.** Use their term for the skill when you actually have it. This is [relevance, not stuffing](/how-to-tailor-your-resume-to-a-job-description).
 6. **Quantify what you can.** [Specific numbers survive the human read](/how-to-write-resume-bullet-points-that-get-read); adjectives do not.
 7. **Keep structure conventional.** [Standard section names, clear hierarchy, dates in one consistent format](/ats-friendly-resume-format).

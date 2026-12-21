@@ -546,3 +546,38 @@ describe("claims in everything the blog ships match the server", () => {
     ).toHaveLength(2);
   });
 });
+
+/**
+ * PRODUCT.md: copy may say a bad parse creates work and risk, never that an ATS silently rejects or
+ * "zeroes out" a resume. Narrow on purpose: "rejects your resume" is a claim, "no system rejects a
+ * resume" is not.
+ */
+const REJECTION_WORDING = [
+  /\bzero(?:e?s)?(?: \w+)? out\b/i,
+  /\b(?:auto(?:matically)?[- ])?rejects? (?:your|the) (?:resume|application|cv)\b/i,
+  /\bsilently (?:rejects?|rejected|discard(?:s|ed)?)\b/i,
+];
+
+describe("no shipped text says an ATS rejects or zeroes out a resume", () => {
+  it("the wording rule catches the phrasing it is for", () => {
+    for (const bad of ["genuinely zeroes out an application", "the ATS rejects your resume"])
+      expect(
+        REJECTION_WORDING.some((pattern) => pattern.test(bad)),
+        bad,
+      ).toBe(true);
+
+    expect(REJECTION_WORDING.some((pattern) => pattern.test("No system rejects a resume"))).toBe(
+      false,
+    );
+  });
+
+  it("no shipped file uses it", () => {
+    const offenders = shipped.flatMap(({ name, text }) =>
+      segmentsOf(text)
+        .filter((segment) => REJECTION_WORDING.some((pattern) => pattern.test(segment)))
+        .map((segment) => `${name}: ${segment.trim().slice(0, 120)}`),
+    );
+
+    expect(offenders).toEqual([]);
+  });
+});
