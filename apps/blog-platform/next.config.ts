@@ -12,6 +12,10 @@ const assetCache = [
   { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
 ];
 const textCache = [{ key: "Cache-Control", value: "public, max-age=3600" }];
+// Post OG cards are rebuilt only by a deploy, so social and crawler fetches can keep them.
+const ogImageCache = [
+  { key: "Cache-Control", value: "public, max-age=86400, s-maxage=31536000, immutable" },
+];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -28,6 +32,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       { source: "/veriworkly-logo.png", headers: assetCache },
       { source: "/og/blog-page-og.png", headers: assetCache },
+      { source: "/og/:slug/image.png", headers: ogImageCache },
       { source: "/web-app-manifest-:size.png", headers: assetCache },
       { source: "/ats-parser-readback.svg", headers: assetCache },
       { source: "/llms.txt", headers: textCache },

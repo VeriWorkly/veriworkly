@@ -20,7 +20,8 @@ type PostSchemaInput = {
 
 const toISO = (value: string | Date) => new Date(value).toISOString();
 
-const ORG_ID = `${siteConfig.url}/#organization`;
+// The company and founder nodes live on veriworkly.com (apps/site/utils/schema.ts); every app points at the same ids.
+const ORG_ID = `${siteConfig.links.main}/#organization`;
 const SITE_ID = `${siteConfig.url}/#website`;
 const BLOG_ID = `${siteConfig.url}/#blog`;
 
@@ -34,23 +35,25 @@ const organizationSchema = {
   "@id": ORG_ID,
   name: siteConfig.shortName,
   url: siteConfig.links.main,
+  // Same logo as the full node on veriworkly.com, since Google does not follow @id across hosts.
   logo: {
     "@type": "ImageObject",
-    "@id": `${siteConfig.url}/#logo`,
-    url: `${siteConfig.url}/veriworkly-logo.png`,
-    contentUrl: `${siteConfig.url}/veriworkly-logo.png`,
+    url: `${siteConfig.links.main}/brand/logo/veriworkly-icon-512.png`,
+    width: 512,
+    height: 512,
   },
   sameAs: [siteConfig.links.twitter, siteConfig.links.github, siteConfig.links.linkedin],
 };
 
 /** A team byline is an editorial group inside the one real organization, not an entity of its own. */
 function authorNode(author: Author) {
-  const id = `${siteConfig.url}/#author-${encodeURIComponent(author.name.toLowerCase().replace(/\s+/g, "-"))}`;
+  const slug = encodeURIComponent(author.name.toLowerCase().replace(/\s+/g, "-"));
 
   if (author.type === "person") {
     return {
       "@type": "Person",
-      "@id": id,
+      // The site's Person id (veriworkly.com/#gautam-raj), so the byline is the same entity.
+      "@id": `${siteConfig.links.main}/#${slug}`,
       name: author.name,
       ...(author.url && { url: author.url }),
       ...(author.jobTitle && { jobTitle: author.jobTitle }),
@@ -61,7 +64,7 @@ function authorNode(author: Author) {
 
   return {
     "@type": "Organization",
-    "@id": id,
+    "@id": `${siteConfig.url}/#author-${slug}`,
     name: author.name,
     url: siteConfig.url,
     parentOrganization: { "@id": ORG_ID },
@@ -101,10 +104,10 @@ export function buildSiteSchema() {
  * Builds the JSON-LD graph for a post: BlogPosting, an optional FAQPage, and the
  * Blog → Post breadcrumb trail. Returned as a single `@graph` so one script tag covers all.
  *
- * Note on FAQPage: Google restricted FAQ rich results to authoritative government and
- * health sites in August 2023, so this will not render an accordion in Google SERPs.
- * It is kept because ChatGPT, Perplexity, and Claude do parse it, and because the
- * visible accordion and the markup are generated from one frontmatter source.
+ * Note on FAQPage: Google retired FAQ rich results for all sites on 2026-05-07, so this
+ * earns no SERP feature. It is kept because answer engines parse it, and because the
+ * visible FAQ (rendered in the HTML with <details>) and the markup come from one
+ * frontmatter source.
  */
 export function buildPostSchema({
   title,
