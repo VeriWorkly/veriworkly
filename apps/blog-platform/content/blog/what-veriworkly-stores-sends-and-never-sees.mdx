@@ -56,14 +56,14 @@ These are the server's default retention settings.
 - **Deleted documents:** the content, title and any share or portfolio copy are wiped 30 days after you delete the document. An empty record stays behind so your other devices learn it was deleted.
 - **Sessions and sign-in codes:** removed a day after they expire.
 - **Request log:** failed requests only (method, path without the query string, status, IP address, browser user agent), kept for 90 days for debugging and abuse prevention.
-- **AI results:** the output of a paid AI request is held for one day, so a retry after a dropped connection returns it instead of charging you again.
+- **AI results:** the output of a paid AI request is held for up to 2 days (deleted by a daily cleanup once it is a day old), so a retry after a dropped connection returns it instead of charging you again.
 - **ATS scans:** never written to our database. We count that a scan happened, against your account or, for a guest, a hashed form of your IP address, so the scan limits work.
 - **Account deletion:** you can delete your account from your Profile page. It removes your documents, master profile, portfolios, share links, sessions and uploaded files. Billing records are kept, detached from the account and with personal details removed. The server refuses the deletion while a subscription is still billing, a checkout is open, or an affiliate withdrawal is in progress, and asks you to confirm before an unpaid affiliate balance is given up.
 
 ## What we never see or keep
 
 - **Your exported files.** PDF, DOCX and the other formats are built in your browser. No document is sent to us to be turned into a file.
-- **A guest's documents.** They are not uploaded. The exception is text you send yourself for an ATS scan: the core scan is processed and discarded, and if you run the AI analysis the text also goes through the OpenRouter gateway to a model.
+- **A guest's documents.** They are not uploaded. The exception is text you send yourself for an ATS scan, which is processed and discarded. The AI analysis needs an account, so a guest's text never goes to a model.
 - **Your card details.** At launch, our payment provider, Dodo Payments, collects them directly. We receive the payment status, not the card.
 - **Third-party trackers.** Studio loads no advertising, analytics-vendor or session-recording scripts.
 

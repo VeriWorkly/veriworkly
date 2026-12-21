@@ -163,7 +163,7 @@ The engine also exports `parseQuality`, which turns a parsed record into ratios 
 | Headers and footers       | Contact details that some extractors skip  | Reads Word headers and footers once; warns when contact is not near the top                   |
 | Creative section names    | "Where I Have Been" as body text           | Not a heading; with no Experience heading at all, every unlabelled block is searched for jobs |
 
-The blank case is the only total failure, and it has a specific cause: [some tools export a resume as a picture of the page](/why-some-resume-pdfs-parse-as-blank). For the candidate's side of the same failures, and which layout rules are worth following, see [what an ATS-friendly resume format actually needs](/ats-friendly-resume-format).
+The blank case is the only one where the parser returns an empty document, and it has a specific cause: [some tools export a resume as a picture of the page](/why-some-resume-pdfs-parse-as-blank). For the candidate's side of the same failures, and which layout rules are worth following, see [what an ATS-friendly resume format actually needs](/ats-friendly-resume-format).
 
 ## Should you build a resume parser or use one?
 

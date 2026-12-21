@@ -33,7 +33,7 @@ faq:
       Three things: failing a knockout question on hard requirements, losing a
       volume race where roughly 3% of applicants reach an interview (a vendor
       estimate, not a measurement), and failing the 7.4-second human scan. Parsing failures are real
-      but rank a distant fourth.
+      but rarer than any of these.
   - question: Should I stuff my resume with keywords to beat the ATS?
     answer: >-
       No. Keyword stuffing is counterproductive twice over. Modern systems flag
@@ -136,13 +136,13 @@ The design implication is direct. Those six elements need to be findable without
 
 These exist. They are just rarer and more specific than the folklore suggests.
 
-| Actually breaks parsing                       | Usually fine                              |
-| --------------------------------------------- | ----------------------------------------- |
-| Image-based PDFs (text is a picture)          | Text-based PDFs                           |
-| Contact details inside a header/footer region | Two-column layouts in most modern systems |
-| Skills shown only as bars, icons, or charts   | Reasonable use of color and bold          |
-| Critical dates rendered inside graphics       | Standard section names                    |
-| Tables used for whole-page layout             | A simple table inside one section         |
+| Actually breaks parsing                       | Usually fine                                     |
+| --------------------------------------------- | ------------------------------------------------ |
+| Image-based PDFs (text is a picture)          | Text-based PDFs                                  |
+| Contact details inside a header/footer region | Simple two-column layouts (check the read order) |
+| Skills shown only as bars, icons, or charts   | Reasonable use of color and bold                 |
+| Critical dates rendered inside graphics       | Standard section names                           |
+| Tables used for whole-page layout             | A simple table inside one section                |
 
 The single highest-value check takes ten seconds: **open your PDF and try to select your own name with the cursor.** If you can highlight it as text, parsers can read it. If it selects as a block image, you have an image-based PDF, and the system receives a blank document.
 
