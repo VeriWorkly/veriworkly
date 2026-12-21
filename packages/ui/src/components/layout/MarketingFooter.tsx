@@ -76,7 +76,13 @@ export const MarketingFooter = ({
             <div className="space-y-6">
               <Link href={homeHref} className={`group flex w-fit items-center gap-3 ${focusRing}`}>
                 <span className="relative flex size-10 items-center justify-center overflow-hidden rounded-xl shadow-md transition-transform duration-200 ease-out group-hover:scale-105">
-                  <Image fill sizes="40px" alt="" src={logoSrc} className="object-contain" />
+                  <Image
+                    width={40}
+                    height={40}
+                    alt=""
+                    src={logoSrc}
+                    className="size-full object-contain"
+                  />
                 </span>
 
                 <span className="font-mono text-2xl font-semibold tracking-tight">{shortName}</span>
