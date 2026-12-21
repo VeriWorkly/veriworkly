@@ -12,6 +12,7 @@ export interface CompetitorFeatureMatrix {
   localFirst: MatrixValue;
   openSource: MatrixValue;
   freePlan: MatrixValue;
+  documentLimit: MatrixValue;
   freeExport: MatrixValue;
   watermarkFree: MatrixValue;
   atsChecker: MatrixValue;

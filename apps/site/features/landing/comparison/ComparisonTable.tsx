@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { Check, X } from "lucide-react";
 
 const rows = [
   {
     feature: "Starting price",
     veriworkly: "$0, free forever",
-    competitor: "$1.95 trial, then $25.95 every 4 weeks",
+    competitor: "$1.95 for 14 days, then $25.95 every 4 weeks",
   },
   {
     feature: "PDF export",
@@ -19,12 +20,12 @@ const rows = [
   {
     feature: "Account required",
     veriworkly: "None, start building instantly",
-    competitor: "Email and card details required",
+    competitor: "Account to download; card to unlock PDF",
   },
   {
     feature: "Billing & commitments",
     veriworkly: "No card for the free builder, plans optional",
-    competitor: "Subscriptions auto-renew monthly",
+    competitor: "Trials auto-renew every 4 weeks",
   },
   {
     feature: "Source transparency",
@@ -38,7 +39,7 @@ const ComparisonTable = () => {
     <div className="relative mt-10 overflow-x-auto pb-2 sm:mt-16">
       <table className="w-full min-w-140 border-separate border-spacing-0 sm:min-w-160">
         <caption className="sr-only">
-          Feature comparison between VeriWorkly and traditional subscription resume builders
+          Feature comparison between VeriWorkly and Zety, a traditional subscription resume builder
         </caption>
 
         <thead>
@@ -56,9 +57,7 @@ const ComparisonTable = () => {
               <span className="text-xs font-semibold text-zinc-500 sm:text-sm dark:text-zinc-400">
                 Traditional builders
               </span>
-              <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs dark:text-zinc-500">
-                Zety, Resume.io
-              </p>
+              <p className="mt-0.5 text-[11px] text-zinc-400 sm:text-xs dark:text-zinc-500">Zety</p>
             </th>
 
             <th
@@ -118,6 +117,13 @@ const ComparisonTable = () => {
           })}
         </tbody>
       </table>
+
+      <p className="mt-4 text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
+        Checked 21 Dec 2026 on Zety&apos;s own help pages. We make VeriWorkly.{" "}
+        <Link href="/compare" className="font-semibold text-blue-600 underline dark:text-blue-400">
+          See every comparison
+        </Link>
+      </p>
     </div>
   );
 };

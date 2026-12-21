@@ -9,7 +9,7 @@ export const COMPARISON_ROWS: FeatureComparisonRow[] = [
   {
     feature: "Account to start",
     veriworkly: "None. Start editing straight away",
-    competitor: "Mandatory sign-up and email verification",
+    competitor: "Often a sign-up before you can save or download",
   },
   {
     feature: "Where your data lives",
@@ -23,7 +23,8 @@ export const COMPARISON_ROWS: FeatureComparisonRow[] = [
   },
   {
     feature: "GitHub and LinkedIn import",
-    veriworkly: "Repositories, languages and profile history in one step",
+    veriworkly:
+      "Repositories, languages and profile history (GitHub once a day free; LinkedIn uses AI credits)",
     competitor: "Copy and paste, or a paid add-on",
   },
   {
@@ -34,7 +35,7 @@ export const COMPARISON_ROWS: FeatureComparisonRow[] = [
   {
     feature: "Scoring against a job",
     veriworkly: "Free, within a fair-use quota",
-    competitor: "Spell-checks only, or locked behind a paid tier",
+    competitor: "Often limited, or locked behind a paid tier",
   },
   {
     feature: "Source code and docs",

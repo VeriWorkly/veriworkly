@@ -14,11 +14,11 @@ interface ComparePricingSectionProps {
 /** Rendered under "Included for free" on every /compare page, so each line must be true of the free tier. */
 const VERIWORKLY_PRICING_PILLARS = [
   "No account or credit card required to start",
-  "Unlimited PDF, Word (DOCX), and Markdown downloads",
+  "Unlimited downloads in PDF, Word, Markdown, HTML, plain text and JSON",
   "Documents export with no watermark, on every tier",
-  "Target job post ATS keyword checks included",
+  "Job-post ATS keyword checks (fair-use limit: 2 a day signed in)",
   "Portfolio publishing on a veriworkly.com subdomain, with the free core templates and a “Built with VeriWorkly” badge (at launch)",
-  "Optional pay-as-you-go AI credit packs, no subscription required",
+  "AI writing via optional one-time credit packs or plans, on sale at launch",
 ];
 
 export const ComparePricingSection = ({ competitor }: ComparePricingSectionProps) => (
@@ -64,13 +64,13 @@ export const ComparePricingSection = ({ competitor }: ComparePricingSectionProps
     </div>
 
     <div className="bg-card reveal mt-6 grid items-center gap-5 rounded-3xl p-7 lg:grid-cols-[.6fr_1.4fr] lg:gap-10 lg:p-9">
-      <p className={`text-accent ${TYPE.figure}`}>$60 to $180+</p>
+      <p className={`text-accent ${TYPE.figure}`}>$60+</p>
       <div>
         <h3 className={TYPE.title}>What a typical 3-month job search costs</h3>
         <p className="text-muted mt-2 max-w-xl text-base leading-7 text-pretty">
-          Most job searches take 3 to 6 months. On a $20 to $29 monthly subscription, keeping a
-          resume downloadable adds up to $60 to $180 or more. The VeriWorkly core builder costs $0
-          for the whole search.
+          At $20 to $29 a month, every month you keep a resume downloadable costs that again, so a
+          3-month search adds up to $60 or more. The VeriWorkly core builder costs $0 for the whole
+          search.
         </p>
       </div>
     </div>

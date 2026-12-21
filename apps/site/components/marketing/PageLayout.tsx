@@ -52,7 +52,13 @@ export function PageHero({
         <div className="grid items-end gap-8 lg:grid-cols-[1.25fr_.75fr] lg:gap-14">
           <h1 className={cn("min-w-0 text-balance", TYPE.display)}>
             <span className="block">{title}</span>
-            {highlight ? <span className="text-accent block">{highlight}</span> : null}
+            {/* Block spans render on separate lines but extract as "VeriWorklyvs" without a space. */}
+            {highlight ? (
+              <>
+                {" "}
+                <span className="text-accent block">{highlight}</span>
+              </>
+            ) : null}
           </h1>
 
           <div className="border-border hero-rise min-w-0 border-t pt-6">
