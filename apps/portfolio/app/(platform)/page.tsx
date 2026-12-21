@@ -19,7 +19,9 @@ const HomePage = () => {
   const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": `${siteConfig.url}/#app`,
     name: "VeriWorkly Portfolio Builder",
+    publisher: { "@id": `${siteConfig.links.main}/#organization` },
     url: siteConfig.url,
     description: siteConfig.description,
     applicationCategory: "BusinessApplication",

@@ -51,6 +51,7 @@ const cspDirectives = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   // Platform pages and published portfolios have separate root layouts, so a URL that matches no
   // route needs app/global-not-found.tsx to render a document of its own.
   experimental: { globalNotFound: true },
@@ -89,6 +90,16 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
+          },
+          // Same as apps/site: the apex already sends includeSubDomains, so this adds no new scope.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains; preload",
+          },
+          // `same-origin-allow-popups`, as on the site, so OAuth popups keep working.
+          {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin-allow-popups",
           },
           {
             key: "Content-Security-Policy",

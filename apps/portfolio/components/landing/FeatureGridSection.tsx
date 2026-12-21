@@ -79,7 +79,7 @@ const FeatureGridSection = () => {
               </h3>
 
               <p className="text-accent-ink/70 mt-3 text-xs leading-7">
-                Claim a clean address the moment you publish.
+                Claim a clean address when publishing opens at launch.
               </p>
 
               <div className="border-accent-ink/25 bg-accent-ink/15 mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-2 text-[10px] font-bold">

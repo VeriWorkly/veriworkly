@@ -28,7 +28,7 @@ const HeroSection = () => {
 
         <p className="text-ink-2/62 mx-auto mt-10 max-w-2xl text-base text-[clamp(1rem,1.5vw,1.2rem)] leading-7 sm:mt-12 md:leading-8">
           Turn scattered work into a sharp portfolio in minutes. Update once, switch templates
-          freely, and publish free on your own veriworkly.com subdomain.
+          freely. Build free today; publishing on your own veriworkly.com subdomain opens at launch.
         </p>
 
         <div className="mt-12 flex flex-wrap justify-center gap-3">

@@ -74,8 +74,8 @@ const BundlePricingSection = () => {
             </p>
 
             <h1 className="text-ink mt-8 max-w-5xl text-[clamp(3.5rem,9vw,6.5rem)] leading-none font-bold tracking-tighter">
-              Publish free. <br />{" "}
-              <span className="text-accent block sm:inline">Upgrade when it pays.</span>
+              Build free. <br />{" "}
+              <span className="text-accent block sm:inline">Publish at launch.</span>
             </h1>
           </div>
 

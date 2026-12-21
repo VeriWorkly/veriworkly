@@ -6,7 +6,7 @@ export const siteConfig = {
   url: process.env.SITE_URL || "https://portfolio.veriworkly.com",
 
   description:
-    "Build and publish a professional developer or designer portfolio website in minutes. Switch templates freely, configure custom SEO controls, track analytics, and showcase your best projects.",
+    "Build a developer or designer portfolio from one form and switch templates freely. Free to build today; subdomain publishing opens at launch.",
 
   links: {
     github: "https://github.com/VeriWorkly/veriworkly",
