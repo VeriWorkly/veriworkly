@@ -43,8 +43,8 @@ export const StudioFeatureSection = () => (
         </dl>
 
         <p className="border-border text-muted border-t pt-6 text-base leading-7 text-pretty">
-          Keep as many drafts as you like on your device. A free account syncs one active document
-          per type, and Creator Pro lifts that.
+          The free plan keeps one active document per type, on your device or synced, for guests and
+          free accounts alike. Paid plans lift the cap.
         </p>
 
         <Link

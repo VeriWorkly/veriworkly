@@ -38,14 +38,14 @@ Signing in moves the same data into your account so it follows you between devic
 
 Nothing below happens in the background. Each one follows something you did.
 
-| You do this                         | What is sent                                      | Where it goes                                       |
-| ----------------------------------- | ------------------------------------------------- | --------------------------------------------------- |
-| Edit while signed in, with sync on  | The document and master profile                   | Our servers                                         |
-| Run an ATS scan                     | The resume text and any job description           | Our servers, processed and discarded, not saved     |
-| Use an AI feature (needs credits)   | The text that feature works on                    | Our servers, then the OpenRouter gateway to a model |
-| Import from GitHub                  | A GitHub username                                 | Our servers, which read GitHub's public API         |
-| Import from LinkedIn (uses credits) | The profile text you paste or upload              | Our servers, then the OpenRouter gateway to a model |
-| Export, share, or delete a document | The name of the action, such as `resume_exported` | Our servers, added to a daily count                 |
+| You do this                         | What is sent                                      | Where it goes                                                                                                                                                                                  |
+| ----------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Edit while signed in, with sync on  | The document and master profile                   | Our servers                                                                                                                                                                                    |
+| Run an ATS scan                     | The resume text and any job description           | Our servers, processed and discarded, not saved. The optional AI analysis (needs credits) also sends the text through the OpenRouter gateway to a model, under that provider's retention terms |
+| Use an AI feature (needs credits)   | The text that feature works on                    | Our servers, then the OpenRouter gateway to a model                                                                                                                                            |
+| Import from GitHub                  | A GitHub username                                 | Our servers, which read GitHub's public API                                                                                                                                                    |
+| Import from LinkedIn (uses credits) | The profile text you paste or upload              | Our servers, then the OpenRouter gateway to a model                                                                                                                                            |
+| Export, share, or delete a document | The name of the action, such as `resume_exported` | Our servers, added to a daily count                                                                                                                                                            |
 
 The last row is our usage telemetry. Studio sends an event name and nothing else: no document content, no file name. The server adds one to a daily total for that event. Those totals are what we look at; they do not say who did what.
 
@@ -56,14 +56,14 @@ These are the server's default retention settings.
 - **Deleted documents:** the content, title and any share or portfolio copy are wiped 30 days after you delete the document. An empty record stays behind so your other devices learn it was deleted.
 - **Sessions and sign-in codes:** removed a day after they expire.
 - **Request log:** failed requests only (method, path without the query string, status, IP address, browser user agent), kept for 90 days for debugging and abuse prevention.
-- **AI results:** the output of a paid AI request is held for one day, so a retry after a dropped connection returns it instead of charging you again.
+- **AI results:** the output of a paid AI request is held for up to 2 days (deleted by a daily cleanup once it is a day old), so a retry after a dropped connection returns it instead of charging you again.
 - **ATS scans:** never written to our database. We count that a scan happened, against your account or, for a guest, a hashed form of your IP address, so the scan limits work.
 - **Account deletion:** you can delete your account from your Profile page. It removes your documents, master profile, portfolios, share links, sessions and uploaded files. Billing records are kept, detached from the account and with personal details removed. The server refuses the deletion while a subscription is still billing, a checkout is open, or an affiliate withdrawal is in progress, and asks you to confirm before an unpaid affiliate balance is given up.
 
 ## What we never see or keep
 
 - **Your exported files.** PDF, DOCX and the other formats are built in your browser. No document is sent to us to be turned into a file.
-- **A guest's documents.** They are not uploaded. The exception is text you send yourself for an ATS scan, which is processed and discarded.
+- **A guest's documents.** They are not uploaded. The exception is text you send yourself for an ATS scan, which is processed and discarded. The AI analysis needs an account, so a guest's text never goes to a model.
 - **Your card details.** At launch, our payment provider, Dodo Payments, collects them directly. We receive the payment status, not the card.
 - **Third-party trackers.** Studio loads no advertising, analytics-vendor or session-recording scripts.
 

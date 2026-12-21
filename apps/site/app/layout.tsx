@@ -89,7 +89,7 @@ const personSchema = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: siteConfig.creator,
-  url: siteConfig.creatorLinks.github,
+  url: `${siteConfig.url}/about`,
   image: siteConfig.creatorLinks.avatar,
   mainEntityOfPage: `${siteConfig.url}/about`,
   jobTitle: "Founder and sole maintainer",
@@ -125,6 +125,16 @@ const webApplicationSchema = {
   creator: { "@id": PERSON_ID },
   publisher: { "@id": ORGANIZATION_ID },
 
+  // The free tier (pricing.md). No aggregateRating or review: there are none to cite.
+  isAccessibleForFree: true,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+    url: `${siteConfig.url}/pricing`,
+    availability: "https://schema.org/InStock",
+  },
+
   featureList: [
     "No login required & local-first",
     "Privacy-first AI resume builder & tailoring",
@@ -141,7 +151,6 @@ const organizationSchema = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
   name: siteConfig.name,
-  alternateName: ["Veriwork", "Veriworks"],
   url: siteConfig.url,
   logo: {
     "@type": "ImageObject",

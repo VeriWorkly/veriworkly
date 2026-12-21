@@ -36,7 +36,7 @@ export type DiskPage = LlmsPage & {
   slugs: string[];
   path: string;
   absolutePath: string;
-  data: LlmsPage["data"] & { metaTitle?: string; lastModified?: Date };
+  data: LlmsPage["data"] & { metaTitle?: string; noindex?: boolean; lastModified?: Date };
 };
 
 /**

@@ -29,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
 
   title: `Terms of Service | ${siteConfig.shortName}`,
   description:
-    "The complete terms for using VeriWorkly: content ownership, AI & ATS disclaimers, pay-as-you-go billing, open-source licensing, and fair use guidelines.",
+    "VeriWorkly terms: content ownership, AI & ATS disclaimers, billing terms (payments are not open yet), open-source licensing and fair use.",
 
   ogTitle: "The Rules, Written in Plain English",
   ogDescription:
@@ -73,7 +73,7 @@ const termsTopics: LegalTopic[] = [
       "Our document engine is MIT-licensed on GitHub for self-hosting. These Terms specifically govern using the hosted veriworkly.com platform and cloud features.",
   },
   {
-    title: "Transparent pay-as-you-go",
+    title: "Billing at launch (payments are not open yet)",
     description:
       "We do not lock document downloads behind trials or recurring traps. AI credits are pay-as-you-go: subscription credits refresh every month on monthly and annual plans alike, with no rollover, and one-time packs expire 90 days after purchase.",
   },

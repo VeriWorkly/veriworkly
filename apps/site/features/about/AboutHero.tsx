@@ -46,7 +46,8 @@ const ExportContrast = () => (
         </span>
       </div>
       <figcaption className="text-muted mt-4 text-sm">
-        A typical resume builder: the download is the paywall.
+        Illustrative: on a typical resume builder, the download is the paywall. The price is
+        Zety&apos;s 4-week rate, checked 21 Dec 2026.
       </figcaption>
     </figure>
 

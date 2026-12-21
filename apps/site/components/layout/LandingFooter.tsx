@@ -36,7 +36,7 @@ export interface LandingFooterProps {
 
 export const LandingFooter = ({
   shortName,
-  headingPrefix = "Are You Interested",
+  headingPrefix = "Questions about",
   ctaText = "Contact Sales",
   ctaHref = "#",
   logoSrc,
@@ -56,7 +56,7 @@ export const LandingFooter = ({
         <div className="mb-24 grid grid-cols-1 gap-16 lg:grid-cols-2">
           <div className="max-w-md">
             <h2 className="mb-8 text-[2.5rem] leading-[1.1] font-semibold tracking-tight text-gray-900 md:text-5xl dark:text-white">
-              {headingPrefix} <br /> With {shortName}?
+              {headingPrefix} <br /> {shortName}?
             </h2>
 
             <Link

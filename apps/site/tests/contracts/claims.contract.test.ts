@@ -223,6 +223,19 @@ describe("ATS copy does not overclaim what a bad parse causes", () => {
     /thrown (?:out|away) by (?:the )?(?:ats|robot|machine|bot)/i,
     /screened out before/i,
     /75% of (?:resumes|applications)/i,
+    /filtered out by (?:automated|the ats|an ats)/i,
+    /beat (?:the )?(?:automated|ats) (?:filters?|screening)/i,
+  ];
+
+  /** Comparison copy names real companies, so it is held to the same rule (the compare data shipped "beat automated filters"). */
+  const root = join(__dirname, "..", "..");
+  const compareDataDir = join(root, "features", "compare", "data");
+  const comparisonSources = [
+    ...readdirSync(compareDataDir)
+      .filter((name) => name.endsWith(".ts"))
+      .map((name) => join(compareDataDir, name)),
+    join(root, "features", "landing", "comparison", "ComparisonTable.tsx"),
+    join(root, "features", "features", "data", "comparisonRows.ts"),
   ];
 
   it("the ATS checker page claims parsing risk, not silent rejection", () => {
@@ -236,6 +249,18 @@ describe("ATS copy does not overclaim what a bad parse causes", () => {
   it("llms.txt does not assert silent rejection either", () => {
     for (const pattern of OVERCLAIMS) {
       expect(llmsTxt, `llms.txt matches the unsupported claim ${pattern}`).not.toMatch(pattern);
+    }
+  });
+
+  it("comparison data and tables do not assert silent rejection either", () => {
+    expect(comparisonSources.length).toBeGreaterThan(3);
+
+    for (const file of comparisonSources) {
+      const text = readFileSync(file, "utf8");
+
+      for (const pattern of OVERCLAIMS) {
+        expect(text, `${file} matches the unsupported claim ${pattern}`).not.toMatch(pattern);
+      }
     }
   });
 });

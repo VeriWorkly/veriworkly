@@ -73,7 +73,7 @@ What you are looking at is approximately what the parser receives. Read it.
 
 | What you see                                  | What it means                                                |
 | --------------------------------------------- | ------------------------------------------------------------ |
-| Nothing pastes, or a single image             | Image-based PDF. Parses as blank. Total failure.             |
+| Nothing pastes, or a single image             | Image-based PDF. Parses as an empty document.                |
 | Text, in the order you wrote it               | Fine. Ship it.                                               |
 | Lines interleaved from left and right columns | Extraction order problem. Fix the layout or accept the risk. |
 | Contact details missing                       | They are in a header region the extractor skipped.           |
@@ -82,7 +82,7 @@ What you are looking at is approximately what the parser receives. Read it.
 
 This test takes less time than reading one listicle about ATS formatting, and unlike the listicle it is about your document.
 
-The blank-page case deserves its own treatment because it is the one total failure in the category, and it has a specific technical cause: [some tools export PDFs by screenshotting the page](/why-some-resume-pdfs-parse-as-blank), producing a file with no text layer at all.
+The blank-page case deserves its own treatment because it is the one case where the parser returns an empty document, and it has a specific technical cause: [some tools export PDFs by screenshotting the page](/why-some-resume-pdfs-parse-as-blank), producing a file with no text layer at all.
 
 ## A reproducible PDF read-back check
 
@@ -223,7 +223,7 @@ So: run the copy-paste test, fix anything it surfaces, then stop thinking about 
 | [Teal](https://www.tealhq.com)                                      | Third-party resume builder with a resume checker and application tracking                                                                                                | See its pricing page                                                                                    |
 | VeriWorkly resume converter                                         | Uses AI to rewrite an uploaded resume as a single-column VeriWorkly document                                                                                             | Needs a signed-in account and AI credits. Credit purchases open at launch                               |
 
-The checker and the command line tool find the errors; they do not rewrite your file. If a scan shows a layout problem, rebuilding the resume in any single-column template fixes it as well as a converter does, and the copy-paste test confirms the result. To pick a builder for that, [free resume builders compared](/free-resume-builders-compared) lists what each one lets you download without paying.
+The checker and the command line tool find the errors ([how the checker works](/how-the-ats-checker-actually-works)); they do not rewrite your file. If a scan shows a layout problem, rebuilding the resume in any single-column template fixes it as well as a converter does, and the copy-paste test confirms the result. To pick a builder for that, [free resume builders compared](/free-resume-builders-compared) lists what each one lets you download without paying.
 
 ## How we test this
 

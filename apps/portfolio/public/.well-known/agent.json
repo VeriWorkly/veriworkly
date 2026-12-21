@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "VeriWorkly Portfolio Agent Card",
-  "description": "VeriWorkly Portfolio (portfolio.veriworkly.com) is the web portfolio builder and publishing engine for developers, designers, and creators. Supports responsive templates (Signal, Atelier, Nimbus, Cipher), free subdomain publishing (*.veriworkly.com) on every plan, and, with Creator Pro, multi-page portfolios and view analytics.",
+  "description": "VeriWorkly Portfolio (portfolio.veriworkly.com) is the web portfolio builder and publishing engine for developers, designers, and creators. Supports responsive templates (Signal, Atelier, Nimbus, Cipher), free subdomain publishing (*.veriworkly.com) on every plan (at launch), and, with Creator Pro, multi-page portfolios and view analytics. Not open yet: subdomain publishing opens at launch and payments are closed, so portfolios can be built and previewed but not published or upgraded today.",
   "contact_email": "info@veriworkly.com",
   "site_url": "https://portfolio.veriworkly.com",
   "llms_txt": "https://portfolio.veriworkly.com/llms.txt",

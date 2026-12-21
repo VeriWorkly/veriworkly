@@ -122,14 +122,13 @@ related ones. Covering a topic completely beats targeting one keyword per page.
    entirely uncovered.
 4. **Situational resume guidance.** Career changers, employment gaps, and
    returning to work are high-intent evergreen queries with no coverage.
-5. **Named `Person` authors.** Every post is authored by an organisation. Author
-   identity and demonstrated expertise are explicit E-E-A-T inputs and a
-   documented AI-citation factor, and the frontmatter schema does not yet support
-   a person, a bio, or credentials.
+5. **Author depth.** Every post is now bylined to Gautam Raj, a `Person` registered
+   in `lib/authors.ts` and emitted as `Person` JSON-LD. What is still missing is an
+   on-site author page, a `jobTitle`, and a photo in place of the logo avatar.
 
 ## Frontmatter
 
-`source.config.ts` is the authority. Fields beyond the basics feed JSON-LD and
+`lib/blog-frontmatter.ts` is the authority (`source.config.ts` imports it). Fields beyond the basics feed JSON-LD and
 clustering:
 
 - `updated` — real revision date. Drives the sitemap `lastmod` and the visible

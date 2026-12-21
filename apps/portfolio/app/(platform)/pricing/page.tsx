@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { siteConfig } from "@/config/site";
-import { JsonLd } from "@/components/JsonLd";
+import { JsonLd, breadcrumbList } from "@/components/JsonLd";
 
 import { pricingFaqs } from "@/features/faq/constants";
 import { PAYMENTS_BLOCKED, aggregateOffer } from "@/features/pricing/data/offers";
@@ -15,7 +15,7 @@ import CustomPlansSection from "@/components/pricing/CustomPlansSection";
 import BundlePricingSection from "@/components/pricing/BundlePricingSection";
 
 const description =
-  "Publish a VeriWorkly portfolio on your own subdomain for free with Signal or Atelier. Creator Pro adds Nimbus and Cipher, SEO controls, visitor analytics and no badge.";
+  "Build a VeriWorkly portfolio free with Signal or Atelier; subdomain publishing opens at launch. Creator Pro adds Nimbus, Cipher, SEO and analytics.";
 
 export const metadata: Metadata = {
   title: "Portfolio Builder Pricing",
@@ -80,6 +80,7 @@ export default function PricingPage() {
   return (
     <>
       <JsonLd data={pricingSchema} />
+      <JsonLd data={breadcrumbList(siteConfig.url, [{ name: "Pricing", path: "/pricing" }])} />
       <JsonLd data={faqSchema} />
 
       <div className="text-ink-2 selection:bg-accent selection:text-accent-ink bg-paper relative min-h-dvh overflow-x-clip">

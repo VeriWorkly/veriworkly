@@ -456,12 +456,17 @@ describe("template gallery (P-061, P-079)", () => {
     }
   });
 
-  it("offers free templates at 0 and gives premium ones no made-up price", async () => {
+  it("offers free templates at 0 and premium ones as the Creator Pro plan, not a made-up price", async () => {
     for (const template of templates) {
       const schema = createTemplateSchema(template, "https://portfolio.test");
 
       if (template.isPremium) {
-        expect(schema.offers).toBeUndefined();
+        // Out of stock while checkout is closed (PAYMENTS_BLOCKED).
+        expect(schema.offers).toMatchObject({
+          name: "Creator Pro, monthly",
+          price: "9.99",
+          availability: "https://schema.org/OutOfStock",
+        });
         expect(schema.description).toContain("Included with Creator Pro");
       } else {
         expect(schema.offers).toMatchObject({ price: "0" });

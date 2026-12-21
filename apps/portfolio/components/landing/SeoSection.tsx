@@ -20,7 +20,7 @@ const seoTopics = [
 const proofPoints = [
   { id: "content", text: "Fill profile content once" },
   { id: "templates", text: "Switch visual templates anytime" },
-  { id: "subdomain", text: "Publish free on a VeriWorkly subdomain" },
+  { id: "subdomain", text: "Free VeriWorkly subdomain (publishing opens at launch)" },
   { id: "seo", text: "SEO title and description with Creator Pro" },
   { id: "previews", text: "Preview real templates before choosing" },
   { id: "drafts", text: "Keep private drafts while editing" },

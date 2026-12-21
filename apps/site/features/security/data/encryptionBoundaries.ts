@@ -47,10 +47,10 @@ export const ENCRYPTION_BOUNDARIES: EncryptionBoundary[] = [
     route: ["browser", "api", "ai"],
     title: "Third-party AI processing",
     description:
-      "AI tailoring and cover letter drafting send your text to a third-party model provider. We do not store the prompt or the response beyond the request, and we do not train models on your data — but the text does leave our infrastructure, which is why every AI action is something you trigger deliberately.",
+      "AI tailoring and cover letter drafting send your text to a third-party model provider. We do not train models on your data, and our AI provider's terms say API data is not used for training, though we can't verify that ourselves. A paid AI result is kept for up to 2 days so a retry can be answered. The text does leave our infrastructure, which is why every AI action is something you trigger deliberately.",
     specs: [
-      "No model training on your career data",
-      "Prompt and response not retained after the request",
+      "We never train models on your career data",
+      "Paid AI results kept up to 2 days, for retries only",
       "Side-by-side diff review before any change lands",
     ],
   },

@@ -13,9 +13,12 @@ const organization = {
   "@id": ORGANIZATION_ID,
   name: siteConfig.shortName,
   url: siteConfig.links.main,
+  // The site's logo, so this node matches the full one on veriworkly.com (Google does not follow @id across hosts).
   logo: {
     "@type": "ImageObject",
-    url: `${siteConfig.url}/veriworkly-logo.png`,
+    url: `${siteConfig.links.main}/brand/logo/veriworkly-icon-512.png`,
+    width: 512,
+    height: 512,
   },
   sameAs: [siteConfig.links.twitter, siteConfig.links.github, siteConfig.links.linkedin],
 };
@@ -75,7 +78,10 @@ export function docPageSchema({ page, tree, section, image }: DocPageSchemaInput
         "@type": "TechArticle",
         "@id": `${url}#article`,
         headline: title,
-        ...(page.data.description && { description: page.data.description }),
+        // OpenAPI summaries carry literal newlines.
+        ...(page.data.description && {
+          description: page.data.description.replace(/\s+/g, " ").trim(),
+        }),
         url,
         mainEntityOfPage: url,
         ...(image && { image: `${siteConfig.url}${image}` }),
@@ -83,6 +89,8 @@ export function docPageSchema({ page, tree, section, image }: DocPageSchemaInput
           dateModified: new Date(page.data.lastModified).toISOString(),
         }),
         inLanguage: "en",
+        // Docs are written by the company, not a named person; no datePublished until there is a real source.
+        author: { "@id": ORGANIZATION_ID },
         publisher: { "@id": ORGANIZATION_ID },
         isPartOf: { "@id": WEBSITE_ID },
       },

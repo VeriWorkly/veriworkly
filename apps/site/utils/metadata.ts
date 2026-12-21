@@ -29,7 +29,6 @@ interface BuildPageMetadataOptions {
 
   type?: "website" | "article";
 
-  /** Not for the style guide: it is a public reference, deliberately in the sitemap. */
   noIndex?: boolean;
 
   /** Paginated routes must pass their page here, or Google drops page 2+ as duplicates; empty values are skipped. */

@@ -57,37 +57,18 @@ const AuthLayout = ({ children }: AuthLayoutProps) => {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
-        "@id": `${siteConfig.url}/#webapp`,
-        name: "VeriWorkly Career Suite",
-        url: siteConfig.links.main,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "All",
-        description:
-          "A privacy-first, open-source ATS resume builder, cover letter generator, and portfolio builder.",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
-        featureList: [
-          "Free online ATS-friendly resume builder",
-          "AI-assisted cover letter generator",
-          "Personal developer and designer portfolios",
-          "Local-first browser storage with optional cloud backup",
-        ],
-      },
-      {
         "@type": "WebPage",
         "@id": `${siteConfig.url}/login/#webpage`,
         url: `${siteConfig.url}/login`,
         name: "Login | VeriWorkly Career Suite",
         isPartOf: {
           "@type": "WebSite",
-          "@id": `${siteConfig.url}/#website`,
+          "@id": `${siteConfig.links.main}/#website`,
           name: "VeriWorkly",
           url: siteConfig.links.main,
         },
+        // The WebApplication is declared once, in the root layout.
+        mainEntity: { "@id": `${siteConfig.url}/#studio` },
         description: pageDescription,
       },
     ],

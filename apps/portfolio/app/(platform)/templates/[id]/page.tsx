@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 import { isTemplateId, templateDetails, templates } from "@/templates/catalog/templates";
 
 import PortfolioPublicFooter from "@/components/PortfolioPublicFooter";
-import { JsonLd } from "@/components/JsonLd";
+import { JsonLd, breadcrumbList } from "@/components/JsonLd";
 
 import TemplatesNavigation from "@/features/templates/components/TemplatesNavigation";
 import TemplateDetailContainer from "@/features/templates/components/TemplateDetailContainer";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!template) return { title: "Template Not Found" };
 
   const title = `${template.name} Portfolio Template`;
-  const description = `${template.note} Preview the live ${template.name} portfolio template, design direction, SEO behavior, and best-fit use cases.`;
+  const description = `${template.note} Preview the live ${template.name} portfolio template and see who it fits.`;
 
   const imageUrl = templateOgImage(template, "page");
 
@@ -87,6 +87,12 @@ const PortfolioTemplateDetailPage = async ({ params }: PageProps) => {
   return (
     <>
       <JsonLd data={templateSchema} />
+      <JsonLd
+        data={breadcrumbList(siteConfig.url, [
+          { name: "Templates", path: "/templates" },
+          { name: template.name, path: `/templates/${template.id}` },
+        ])}
+      />
       {details.faqs && (
         <JsonLd
           data={{

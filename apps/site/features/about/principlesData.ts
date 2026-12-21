@@ -15,9 +15,9 @@ export const principles = [
       "Maintain one complete Master Profile of your skills and projects. Every resume, cover letter, and web portfolio draws from it without overwriting your master history.",
   },
   {
-    // "Open-core", not "open-source": the code and templates are MIT, but the AI model config resolves from a private config.
+    // "Open-core", not "open-source": the code and resume/cover-letter templates are MIT; the AI model config and the portfolio templates (a private submodule) are not public.
     title: "Open-core, and precise about it.",
     description:
-      "Our code is MIT-licensed on GitHub, including every resume, cover letter, and portfolio template - you can read it, fork it, self-host it, or sell it. The one part we keep private is our AI model and prompt configuration. That is what open-core means here, and we would rather name the boundary than blur it.",
+      "Our code is MIT-licensed on GitHub, including every resume and cover letter template - you can read it, fork it, self-host it, or sell it. Two parts are not public: our AI model and prompt configuration and, for now, the portfolio template source. That is what open-core means here, and we would rather name the boundary than blur it.",
   },
 ];

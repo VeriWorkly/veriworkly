@@ -13,11 +13,12 @@ export const WORKFLOW_STEPS: WorkflowStepItem[] = [
       {
         term: "GitHub",
         detail:
-          "Up to 30 recent repositories with stars and primary language, 15 mapped to projects. No write, commit or SSH access.",
+          "Up to 30 recent repositories with stars and primary language, 15 mapped to projects. No write, commit or SSH access. Free plan: one import every 24 hours.",
       },
       {
         term: "LinkedIn",
-        detail: "Job titles, dates, degrees and skills, parsed into structured entries.",
+        detail:
+          "Job titles, dates, degrees and skills, parsed into structured entries. AI-parsed, so it spends AI credits (on sale at launch); without a paid plan, once every 30 days.",
       },
     ],
   },

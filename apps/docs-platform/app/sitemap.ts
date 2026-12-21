@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { source, apiSource, engineSource } from "@/lib/source";
 
-type Page = { url: string; data: { lastModified?: Date } };
+type Page = { url: string; data: { lastModified?: Date; noindex?: boolean } };
 
 function entry(page: Page, priority: number): MetadataRoute.Sitemap[number] {
   return {
@@ -16,7 +16,10 @@ function entry(page: Page, priority: number): MetadataRoute.Sitemap[number] {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
-    ...source.getPages().map((page) => entry(page, 0.8)),
+    ...source
+      .getPages()
+      .filter((page) => !page.data.noindex)
+      .map((page) => entry(page, 0.8)),
     ...engineSource.getPages().map((page) => entry(page, 0.8)),
     ...apiSource.getPages().map((page) => entry(page, 0.7)),
   ];

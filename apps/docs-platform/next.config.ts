@@ -17,6 +17,9 @@ const imageFiles = [
   "/web-app-manifest-512x512.png",
 ];
 
+/** Page OG cards change only on a deploy, so crawlers and social fetchers can keep them. */
+const ogImageCache = "public, max-age=86400, s-maxage=31536000, immutable";
+
 /** These change whenever the docs or the spec do, so they are cached for an hour. */
 const textCache = "public, max-age=3600";
 const textFiles = [
@@ -44,6 +47,10 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "Cache-Control", value: imageCache }],
       })),
+      {
+        source: "/og/:section(docs|ats-engine|api)/:slug*",
+        headers: [{ key: "Cache-Control", value: ogImageCache }],
+      },
       ...textFiles.map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: textCache }],

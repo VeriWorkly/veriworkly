@@ -95,13 +95,32 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // The company node is the one on veriworkly.com (same @id, name, url and logo); this app adds its WebSite.
   const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.links.main,
-    logo: `${siteConfig.links.main}/veriworkly-logo.png`,
-    sameAs: [siteConfig.links.twitter, siteConfig.links.linkedin, siteConfig.links.github],
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteConfig.links.main}/#organization`,
+        name: "VeriWorkly",
+        url: siteConfig.links.main,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteConfig.links.main}/brand/logo/veriworkly-icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        sameAs: [siteConfig.links.twitter, siteConfig.links.linkedin, siteConfig.links.github],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        inLanguage: "en",
+        publisher: { "@id": `${siteConfig.links.main}/#organization` },
+      },
+    ],
   };
 
   return (

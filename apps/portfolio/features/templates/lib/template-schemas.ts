@@ -1,4 +1,5 @@
 import type { TemplateSummary } from "@/templates/catalog/templates";
+import { creatorProOffer } from "@/features/pricing/data/offers";
 
 export function createTemplatesSchema(templates: TemplateSummary[], siteUrl: string) {
   return {
@@ -21,8 +22,8 @@ export function createTemplatesSchema(templates: TemplateSummary[], siteUrl: str
   };
 }
 
-// A premium template has no price of its own: it comes with Creator Pro (or a pass), so it gets
-// no Offer rather than a made-up one; a free template is offered at 0.
+// A premium template has no price of its own: it comes with Creator Pro (or a pass), so its Offer is
+// the Creator Pro plan, priced and stocked like the pricing page; a free template is offered at 0.
 export function createTemplateSchema(template: TemplateSummary, siteUrl: string) {
   return {
     "@context": "https://schema.org",
@@ -35,7 +36,7 @@ export function createTemplateSchema(template: TemplateSummary, siteUrl: string)
       name: "VeriWorkly",
     },
     offers: template.isPremium
-      ? undefined
+      ? creatorProOffer(`${siteUrl}/pricing`)
       : {
           "@type": "Offer",
           price: "0",

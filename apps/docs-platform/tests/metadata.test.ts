@@ -4,7 +4,7 @@ import path from "node:path";
 import type { Metadata } from "next";
 import { describe, expect, it, vi } from "vitest";
 
-import { appRoot, diskLoader, walk, type TreeName } from "./helpers/content";
+import { appRoot, diskLoader, rel, walk, type TreeName } from "./helpers/content";
 
 // The same rule as config/site.ts, so the test agrees with whatever SITE_URL the run uses.
 const SITE = process.env.SITE_URL || "https://docs.veriworkly.com";
@@ -90,7 +90,9 @@ describe.each(TREES)("$route pages", ({ tree, route, template, layout }) => {
       if (!description) problems.push(`${page.url}: no description`);
       if (description.length > 155)
         problems.push(`${page.url}: description is ${description.length} chars`);
-      if (metadata.robots) problems.push(`${page.url}: sets robots`);
+      const noindex = (page.data as { noindex?: boolean }).noindex === true;
+      if (Boolean(metadata.robots) !== noindex)
+        problems.push(`${page.url}: robots ${JSON.stringify(metadata.robots)}, noindex ${noindex}`);
       if (metadata.openGraph?.url !== `${SITE}${page.url}`)
         problems.push(`${page.url}: og:url ${String(metadata.openGraph?.url)}`);
     }
@@ -118,15 +120,25 @@ describe("metaDescription", () => {
 });
 
 describe("site-wide metadata", () => {
-  it("no page, layout or config sets noindex", () => {
+  it("noindex comes only from page frontmatter, and only the legal pointer stubs set it", () => {
     const files = [
       ...walk(path.join(appRoot, "app"), /\.tsx?$/),
       ...walk(path.join(appRoot, "lib"), /\.tsx?$/),
       ...walk(path.join(appRoot, "content"), /\.mdx?$/),
     ];
-    expect(
-      files.filter((file) => /noindex|index:\s*false/i.test(fs.readFileSync(file, "utf8"))),
-    ).toEqual([]);
+    // The metadata helper turns the flag into robots, the page passes it, the sitemap drops it.
+    const plumbing = ["lib/metadata.ts", "app/docs/[[...slug]]/page.tsx", "app/sitemap.ts"];
+    const setters = files
+      .filter((file) => /noindex|index:\s*false/i.test(fs.readFileSync(file, "utf8")))
+      .map(rel)
+      .filter((file) => !plumbing.includes(file));
+
+    expect(setters.sort()).toEqual([
+      "content/docs/legal/license.mdx",
+      "content/docs/legal/privacy-policy.mdx",
+      "content/docs/legal/security.mdx",
+      "content/docs/legal/terms-of-service.mdx",
+    ]);
   });
 
   it("the home page's canonical is the site root", () => {
@@ -141,6 +153,7 @@ describe("site-wide metadata", () => {
       ...(["docs", "engine", "api"] as const).flatMap((tree) =>
         diskLoader(tree)
           .getPages()
+          .filter((page) => !(page.data as { noindex?: boolean }).noindex)
           .map((page) => `${SITE}${page.url}`),
       ),
     ];

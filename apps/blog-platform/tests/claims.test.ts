@@ -546,3 +546,58 @@ describe("claims in everything the blog ships match the server", () => {
     ).toHaveLength(2);
   });
 });
+
+/**
+ * PRODUCT.md: copy may say a bad parse creates work and risk, never that an ATS silently rejects,
+ * "zeroes out" or totally fails a resume. A match after a negation in the same sentence is allowed:
+ * "rejects your resume" is a claim, "no ATS rejects your resume" is not.
+ */
+const REJECTION_WORDING = [
+  /\bzero(?:e?s|ed)?(?: \w+)? out\b/i,
+  /\b(?:auto(?:matically)?[- ])?rejects? (?:your|the|a) (?:resume|application|cv)\b/i,
+  /\bgets? (?:your|the|a) (?:resume|application|cv) (?:auto(?:matically)?[- ])?rejected\b/i,
+  /\b(?:resume|application|cv) (?:is|was|gets|got|will be) (?:auto(?:matically)?[- ]|silently )?rejected\b/i,
+  /\bsilently (?:rejects?|rejected|discard(?:s|ed)?)\b/i,
+  /\btotal failure\b/i,
+];
+
+// shortcut: a negation anywhere earlier in the sentence clears it; split clauses if that hides a claim.
+const NEGATION = /\b(?:no|not|never|nothing|nobody|none|cannot)\b|n't\b/i;
+
+const claimsRejection = (segment: string) =>
+  REJECTION_WORDING.some((pattern) => {
+    const match = pattern.exec(segment);
+    return match !== null && !NEGATION.test(segment.slice(0, match.index));
+  });
+
+describe("no shipped text says an ATS rejects or zeroes out a resume", () => {
+  it("the wording rule catches the phrasing it is for", () => {
+    for (const bad of [
+      "genuinely zeroes out an application",
+      "the ATS rejects your resume",
+      "your resume was zeroed out",
+      "a table gets your resume rejected",
+      "your application is automatically rejected",
+      "a blank PDF is a total failure",
+    ])
+      expect(claimsRejection(bad), bad).toBe(true);
+
+    for (const fine of [
+      "No system rejects a resume",
+      "No ATS rejects your resume for a table",
+      "Nothing gets your resume rejected on formatting alone",
+      "what you chose and what you rejected",
+    ])
+      expect(claimsRejection(fine), fine).toBe(false);
+  });
+
+  it("no shipped file uses it", () => {
+    const offenders = shipped.flatMap(({ name, text }) =>
+      segmentsOf(text)
+        .filter(claimsRejection)
+        .map((segment) => `${name}: ${segment.trim().slice(0, 120)}`),
+    );
+
+    expect(offenders).toEqual([]);
+  });
+});

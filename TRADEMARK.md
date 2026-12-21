@@ -6,7 +6,9 @@ freely, ship under your own name.
 ## Why this file exists
 
 Our `LICENSE` is the MIT License, and it covers everything in this repository — source
-code, document templates, portfolio templates, assets. MIT is a **copyright** licence.
+code, resume and cover letter templates, assets. (The portfolio template source lives in
+a private submodule and is not covered; see [`LICENSING.md`](LICENSING.md).) MIT is a
+**copyright** licence.
 It says nothing about trademarks, and it grants none.
 
 That distinction is easy to miss. People reasonably assume that an MIT repository hands

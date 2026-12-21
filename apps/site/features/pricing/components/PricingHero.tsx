@@ -53,33 +53,32 @@ const PricingHero = ({
               <Sparkles className="size-3.5" /> Pay for the pace you need
             </div>
             <h1 className="mt-8 max-w-5xl text-[clamp(3.6rem,8vw,7.2rem)] leading-[0.88] font-bold tracking-tighter">
-              One workspace.
-              <span className="text-accent block">Your timeline.</span>
+              One workspace. <span className="text-accent block">Your timeline.</span>
             </h1>
           </div>
 
           <div className="border-border border-t pt-6">
+            {paymentsBlocked && (
+              <p className="bg-card border-border mb-5 rounded-2xl border px-4 py-3 text-base font-semibold">
+                The editor, exports and ATS checks work today; publishing and paid plans open at
+                launch.
+              </p>
+            )}
             <p className="text-muted max-w-md text-base leading-7">
               VeriWorkly is free to use: the editor, all six export formats, ATS checks and a
-              portfolio on a veriworkly.com subdomain cost nothing. Paid passes and plans add AI
-              writing credits and premium portfolio features. The passes expire on their own; the
-              bundles renew until you cancel.
+              portfolio on a veriworkly.com subdomain (publishing opens at launch) cost nothing.
+              Paid passes and plans add AI writing credits and premium portfolio features. The
+              passes expire on their own; the bundles renew until you cancel.
             </p>
             <div className="text-accent mt-6 flex items-center gap-3 text-xs font-bold uppercase">
-              <ShieldCheck className="size-4" aria-hidden="true" /> Secure checkout by Dodo Payments
+              <ShieldCheck className="size-4" aria-hidden="true" />{" "}
+              {paymentsBlocked ? "Checkout opens at launch" : "Secure checkout by Dodo Payments"}
             </div>
 
             {/* The provider auto-selects INR in India; without a visible toggle that choice could not be undone. */}
             <CurrencyToggle className="mt-6" />
           </div>
         </div>
-
-        {paymentsBlocked ? (
-          <div className="mt-8 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm font-bold text-amber-800 dark:text-amber-300">
-            Payments are currently not accepted during this phase. All core document building
-            features are free to use.
-          </div>
-        ) : null}
 
         <div role="alert" aria-live="assertive">
           {error ? (

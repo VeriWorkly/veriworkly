@@ -46,7 +46,7 @@ export const HeroFeatureCards = () => {
 
           <div className="flex items-center justify-between text-xs text-gray-500 sm:text-sm">
             <span>Score: 85/100</span>
-            <span className="font-medium text-blue-600 dark:text-blue-400">Top 15%</span>
+            <span className="font-medium text-blue-600 dark:text-blue-400">Example</span>
           </div>
         </div>
 
@@ -156,11 +156,11 @@ export const HeroFeatureCards = () => {
         <div className="mt-5 flex items-center justify-between rounded-2xl border border-blue-100 bg-blue-50/50 p-3.5 transition-colors group-hover:bg-blue-50 sm:mt-6 sm:p-4 dark:border-blue-500/10 dark:bg-blue-500/5 dark:group-hover:bg-blue-500/10">
           <div className="text-left">
             <div className="mb-0.5 text-[10px] font-medium tracking-wider text-gray-500 uppercase sm:text-xs dark:text-gray-400">
-              Total Views
+              Total views (example)
             </div>
 
             <div className="text-base font-bold text-blue-600 sm:text-lg dark:text-blue-400">
-              +2,405
+              2,405
             </div>
           </div>
 
@@ -252,7 +252,7 @@ export const HeroFeatureCards = () => {
               </span>
 
               <span className="text-xs font-bold text-green-600 sm:text-sm dark:text-green-400">
-                99.9%
+                Passed
               </span>
             </div>
 

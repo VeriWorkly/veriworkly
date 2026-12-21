@@ -137,9 +137,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Legacy root-domain URLs that Search Console reported as 404s; keep their accumulated links.
-      { source: "/blog", destination: siteConfig.links.blog, permanent: true },
-      { source: "/docs", destination: `${siteConfig.links.docs}/docs`, permanent: true },
-      { source: "/dashboard", destination: siteConfig.links.app, permanent: true },
+      // Legacy sub-paths from when these lived on the apex. 301, not 308: the move is final and 301 is what crawlers expect.
+      { source: "/blog/:path*", destination: `${siteConfig.links.blog}/:path*`, statusCode: 301 },
+      {
+        source: "/docs/:path*",
+        destination: `${siteConfig.links.docs}/docs/:path*`,
+        statusCode: 301,
+      },
+      {
+        source: "/dashboard/:path*",
+        destination: `${siteConfig.links.app}/:path*`,
+        statusCode: 301,
+      },
       {
         source: "/openapi.json",
         destination: `${siteConfig.links.docs}/openapi.json`,

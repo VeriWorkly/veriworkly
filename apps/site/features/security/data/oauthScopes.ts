@@ -18,7 +18,7 @@ export const OAUTH_SCOPES: OAuthScopeItem[] = [
     purpose:
       "Turns exported LinkedIn text into structured career history, positions, education, and skills.",
     restrictions:
-      "We never ask for your LinkedIn password, never scrape, and make no automated requests to LinkedIn on your behalf. Be aware that parsing happens on our servers: the text you paste is sent to a third-party AI model to be structured, then discarded. It is not stored and not used for training.",
+      "We never ask for your LinkedIn password, never scrape, and make no automated requests to LinkedIn on your behalf. Be aware that parsing happens on our servers: the text you paste is sent to a third-party AI model to be structured. Our AI provider's terms say API data is not used for training; we can't verify that ourselves.",
   },
   {
     provider: "Email sign-in",

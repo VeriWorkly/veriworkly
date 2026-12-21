@@ -22,7 +22,7 @@ export function GET() {
       has_user_authentication: true,
       auth_type: "bearer, cookie",
       auth_details:
-        "API key sent as 'Authorization: Bearer vw_...' or 'X-API-Key: vw_...', or a Better Auth session cookie for whitelisted first-party origins. Only GET /health and GET /health/ready are open to unauthenticated callers.",
+        "API key sent as 'Authorization: Bearer vw_...' or 'X-API-Key: vw_...', or a Better Auth session cookie for whitelisted first-party origins. Open without credentials: GET /health, GET /health/ready, POST /affiliates/click and GET /affiliates/leaderboard (while the affiliate program is on), /auth/*, and POST /contact. Every other endpoint, including those labelled 'public', returns 401 without a key or whitelisted origin.",
       base_url: "https://api.veriworkly.com/api/v1",
     },
     services: [

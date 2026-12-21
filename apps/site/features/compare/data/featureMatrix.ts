@@ -1,7 +1,7 @@
 import type { CompetitorFeatureMatrix, FeatureRowItem } from "../types";
 
 /** When every competitor price and feature in competitors.ts was last checked against its public pages. Re-check, then update. */
-export const PRICES_CHECKED = { month: "October", year: 2026 } as const;
+export const PRICES_CHECKED = { month: "December", year: 2026 } as const;
 
 export const PRICING_VERIFIED_AT = `${PRICES_CHECKED.month} ${PRICES_CHECKED.year}`;
 
@@ -12,12 +12,13 @@ export const VERIWORKLY_MATRIX: CompetitorFeatureMatrix = {
   freePlan: true,
   freeExport: "Unlimited free downloads",
   watermarkFree: true,
-  atsChecker: "Matches job description",
+  documentLimit: "1 active resume, 1 cover letter, 1 portfolio",
+  atsChecker: "Matches a job description (free: 1 scan / 48h as guest, 2 / 24h signed in)",
   coverLetterBuilder: true,
   portfolioBuilder: "Free core templates, premium optional (at launch)",
-  multiFormatExport: "PDF, Word (DOCX) & Markdown",
-  linkedinImport: true,
-  githubImport: true,
+  multiFormatExport: "PDF, Word (DOCX), Markdown, HTML, plain text & JSON",
+  linkedinImport: "Uses AI credits (on sale at launch)",
+  githubImport: "1 import a day, your own account",
 };
 
 export const FEATURE_CATEGORIES = [
@@ -57,6 +58,13 @@ export const FEATURE_ROWS: FeatureRowItem[] = [
       "The free tier is permanent, not a countdown. We do not run free trials at all — nothing converts to a paid charge behind your back. Try it on the free plan for as long as you like, and subscribe only if you want the paid features.",
   },
   {
+    key: "documentLimit",
+    label: "Documents on the free plan",
+    category: "builder",
+    description:
+      "How many documents you can keep active without paying. VeriWorkly's free plan keeps one of each type; paid plans lift the cap.",
+  },
+  {
     key: "freeExport",
     label: "Free, unlimited downloads",
     category: "builder",
@@ -73,7 +81,7 @@ export const FEATURE_ROWS: FeatureRowItem[] = [
   },
   {
     key: "multiFormatExport",
-    label: "Multiple download formats (PDF, Word, Markdown)",
+    label: "Multiple download formats (PDF, Word, Markdown, HTML, TXT, JSON)",
     category: "builder",
     description:
       "Send recruiters the exact file type they ask for, including editable Word documents.",

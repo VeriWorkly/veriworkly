@@ -41,7 +41,7 @@ faq:
       OCR as a recovery step and proofread every field before you upload it.
 ---
 
-**A PDF can render perfectly on screen and contain no machine-readable text at all.** The file looks like a resume to you and looks like an empty page to every parser that receives it. This is the one formatting failure that genuinely zeroes out an application, and it is invisible unless you know to check.
+**A PDF can render perfectly on screen and contain no machine-readable text at all.** The file looks like a resume to you and looks like an empty page to every parser that receives it. This is the one formatting failure where the parser returns an empty document, so a recruiter searching the ATS won't find you, and it is invisible unless you know to check.
 
 The cause is entirely in how the file was generated.
 
@@ -139,7 +139,7 @@ This is **not** a general argument that PDFs are risky. Text-based PDFs parse re
 
 Visual design does not automatically break parsing. Current systems handle colour and reasonable styling well, and two-column layouts frequently extract cleanly. Their risk is line ordering rather than rejection, and it varies by file rather than by design. [Which layout choices genuinely affect extraction](/ats-friendly-resume-format) is a narrower list than the folklore suggests: text rendered as an image, information conveyed only through graphics, contact details placed in a header region, and inconsistent date formats.
 
-Blank PDFs are not the main reason applications fail. Volume math and knockout questions cost far more candidates than parsing does, as we covered in [what applicant tracking systems actually do](/ats-resume-myths-what-the-evidence-shows). An image-based PDF is different because it creates a total failure: the application contains an empty document rather than a weaker one.
+Blank PDFs are not the main reason applications fail. Volume math and knockout questions cost far more candidates than parsing does, as we covered in [what applicant tracking systems actually do](/ats-resume-myths-what-the-evidence-shows). An image-based PDF is different because the application contains an empty document rather than a weaker one, so a recruiter searching the ATS won't find it.
 
 ## Why we build it this way
 

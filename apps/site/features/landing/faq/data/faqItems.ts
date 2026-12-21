@@ -59,7 +59,7 @@ export const faqs: FAQItem[] = [
     id: "landing-data-imports",
     question: "Can I import my data from LinkedIn, GitHub, or existing PDF resumes?",
     answer:
-      "Yes. VeriWorkly features zero-friction ingestors that extract experience from LinkedIn profile PDFs, GitHub repositories, or existing PDF/DOCX resumes straight into your Master Profile for quick editing.",
+      "Yes. VeriWorkly features zero-friction ingestors that extract experience from LinkedIn profile PDFs, GitHub repositories, or existing PDF/DOCX resumes straight into your Master Profile for quick editing. GitHub import runs once every 24 hours on the free plan. LinkedIn import is AI-parsed and spends AI credits (on sale at launch); without a paid plan it runs at most once every 30 days.",
     category: "Imports & Integrations",
   },
   {

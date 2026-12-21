@@ -109,6 +109,13 @@ function toSchemaOffer(offer: PricingOffer, url: string, paymentsBlocked: boolea
   };
 }
 
+/** A premium template comes with Creator Pro, so its Product offers the monthly plan, out of stock while checkout is closed. */
+export function creatorProOffer(url: string) {
+  const plan = PRICING_OFFERS.find((offer) => offer.name === "Creator Pro, monthly")!;
+
+  return toSchemaOffer(plan, url, PAYMENTS_BLOCKED);
+}
+
 /** The AggregateOffer both the landing and pricing pages publish. */
 export function aggregateOffer(url: string) {
   const prices = PRICING_OFFERS.map((offer) => offer.price);

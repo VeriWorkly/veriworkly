@@ -17,7 +17,8 @@ export const DATA_RETENTION_MATRIX: DataRetentionRow[] = [
   },
   {
     platformArea: "Synced Master Profile and documents",
-    storageLocation: "PostgreSQL database (opt-in sync)",
+    storageLocation:
+      "PostgreSQL database (sync is on by default once you sign in; you can switch it off)",
     retentionPeriod: "Active account duration",
     deletionMethod: "Delete your account; the records leave our database",
     encryption: "HTTPS in transit; at-rest encryption per our providers",

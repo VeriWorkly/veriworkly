@@ -76,6 +76,8 @@ This article is written by a team that builds one of these tools, which you shou
 
 VeriWorkly belongs in the no-export-paywall group: its free tier exports clean PDFs, with no watermark, and the code is [MIT-licensed](https://github.com/VeriWorkly/veriworkly). Its free-plan limit is the document count: one active resume and one cover letter. It is newer and has a smaller template library than the established commercial builders. That trade is real.
 
+For a side-by-side with one builder at a time, VeriWorkly keeps comparison pages for [Rezi](https://veriworkly.com/compare/rezi), [Teal](https://veriworkly.com/compare/teal), [Kickresume](https://veriworkly.com/compare/kickresume), [Novorésumé](https://veriworkly.com/compare/novoresume), [Zety](https://veriworkly.com/compare/zety) and [Enhancv](https://veriworkly.com/compare/enhancv), all on [one hub](https://veriworkly.com/compare). We make VeriWorkly, so read them as our side of the comparison.
+
 ## Which free resume builders let you download without paying?
 
 **Reactive Resume, Teal, Huntr, Kickresume, Novorésumé, Canva and VeriWorkly all let you download a PDF on their free plans. Zety, Resume.io and Resume Genius let you build for free, but a free resume download is plain text only. The limits on the free plans differ, so read the table above for each one.**
@@ -112,7 +114,7 @@ Yes, for most jobs. Recruiters see the PDF, not the tool or the price of the tem
 | Resume Genius   | [resumegenius.com](https://resumegenius.com/privacy-policy)   | May share information with business partners for promotions, and offers an opt-out of the "selling or sharing" of personal information |
 | VeriWorkly      | [veriworkly.com/privacy](https://veriworkly.com/privacy)      | "We do not sell your personal data, and we do not share it with data brokers, advertisers, or recruiter databases."                    |
 
-Not selling data is not the same as not storing it, so here is what VeriWorkly keeps. As a guest, your documents stay in your browser's local storage and are not uploaded. With an account, your documents and master profile sync to our servers so they follow you between devices; sync is on by default and you can turn it off. ATS scans are processed and discarded, not saved. Text you send to an AI feature goes through our servers to the OpenRouter gateway. Studio reports the names of actions such as an export, which the server adds to a daily count, with no document content. Exports are built in your browser. The full list is in [what VeriWorkly stores, sends and never sees](/what-veriworkly-stores-sends-and-never-sees).
+Not selling data is not the same as not storing it, so here is what VeriWorkly keeps. As a guest, your documents stay in your browser's local storage and are not uploaded. With an account, your documents and master profile sync to our servers so they follow you between devices; sync is on by default and you can turn it off. The core ATS scan is processed and discarded, not saved. Text you send to an AI feature, including the optional AI analysis, goes through our servers to a model via the OpenRouter gateway. Studio reports the names of actions such as an export, which the server adds to a daily count, with no document content. Exports are built in your browser. The full list is in [what VeriWorkly stores, sends and never sees](/what-veriworkly-stores-sends-and-never-sees).
 
 ## The four business models
 
@@ -154,7 +156,7 @@ None of this makes these tools bad. It makes them paid tools with a free trial. 
 
 **Where it goes wrong:** everywhere else. Design tools optimize for visual output, and resume templates in them frequently use techniques that create parsing problems: text inside graphics, skills shown as rating bars, contact details positioned in header regions, and multi-column layouts held together by absolute positioning.
 
-To be fair to the modern reality: [two-column layouts parse acceptably in most current systems](https://huntr.co/blog/how-applicant-tracking-systems-work), and the "never use columns" advice is outdated. The genuine risks are narrower: text rendered as an image, information conveyed only through graphics, and contact details in a header.
+To be fair to the modern reality: [many current parsers cope with simple two-column layouts](https://huntr.co/blog/how-applicant-tracking-systems-work) (a resume-software vendor's summary). Our own engine still flags columns, because the read order can scramble. The other risks are text rendered as an image, information conveyed only through graphics, and contact details in a header.
 
 **If you use a design tool:** export the PDF, open it, and try to select your name and phone number with the cursor. If they highlight as text, you are fine. If they do not, the file will parse as blank. This is the single check that matters.
 

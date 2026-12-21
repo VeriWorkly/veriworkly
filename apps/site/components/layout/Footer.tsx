@@ -92,7 +92,7 @@ const Footer = () => {
       footerColumns={columns}
       logoSrc="/veriworkly-logo.png"
       shortName={siteConfig.shortName}
-      headingPrefix="Are You Interested"
+      headingPrefix="Questions about"
     />
   );
 };
