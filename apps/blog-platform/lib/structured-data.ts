@@ -52,8 +52,10 @@ function authorNode(author: Author) {
   if (author.type === "person") {
     return {
       "@type": "Person",
-      // The site's Person id (veriworkly.com/#gautam-raj), so the byline is the same entity.
-      "@id": `${siteConfig.links.main}/#${slug}`,
+      // The founder is the site's Person (veriworkly.com/#gautam-raj); other writers get a blog id.
+      "@id": author.founder
+        ? `${siteConfig.links.main}/#${slug}`
+        : `${siteConfig.url}/#person-${slug}`,
       name: author.name,
       ...(author.url && { url: author.url }),
       ...(author.jobTitle && { jobTitle: author.jobTitle }),

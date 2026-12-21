@@ -20,6 +20,8 @@ type PersonAuthor = AuthorBase & {
   jobTitle?: string;
   /** Profiles that identify the same person (GitHub, LinkedIn, personal site). */
   sameAs?: string[];
+  /** The founder: the byline is the main site's Person node (veriworkly.com/#gautam-raj). */
+  founder?: boolean;
 };
 
 export type Author = TeamAuthor | PersonAuthor;
@@ -29,7 +31,8 @@ const authors: Record<string, Author> = {
     type: "person",
     name: "Gautam Raj",
     role: "VeriWorkly",
-    url: "https://gautam-raj.vercel.app",
+    url: "https://veriworkly.com/about",
+    founder: true,
     sameAs: ["https://github.com/Gautam25Raj", "https://x.com/noober_boy"],
   },
 };
