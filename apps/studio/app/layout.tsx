@@ -82,6 +82,8 @@ const RootLayout = async ({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": ["WebApplication", "SoftwareApplication"],
+    // The one WebApplication node; /login refers to it by this @id instead of declaring its own.
+    "@id": `${siteConfig.url}/#studio`,
 
     name: "VeriWorkly Studio",
     url: siteConfig.url,
@@ -91,13 +93,16 @@ const RootLayout = async ({
     operatingSystem: "All",
     browserRequirements: "Requires JavaScript",
 
+    // The site's founder and company nodes (apps/site/utils/schema.ts).
     creator: {
       "@type": "Person",
+      "@id": `${siteConfig.links.main}/#gautam-raj`,
       name: "Gautam Raj",
     },
 
     publisher: {
       "@type": "Organization",
+      "@id": `${siteConfig.links.main}/#organization`,
       name: "VeriWorkly",
     },
 
@@ -132,9 +137,10 @@ const RootLayout = async ({
             __html: toSafeJsonLd({
               "@context": "https://schema.org",
               "@type": "Organization",
+              "@id": `${siteConfig.links.main}/#organization`,
               name: "VeriWorkly",
               url: siteConfig.links.main,
-              logo: `${siteConfig.url}/veriworkly-logo.png`,
+              logo: `${siteConfig.links.main}/brand/logo/veriworkly-icon-512.png`,
             }),
           }}
         />
