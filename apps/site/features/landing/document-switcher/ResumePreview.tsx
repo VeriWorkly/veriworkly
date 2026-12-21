@@ -29,7 +29,7 @@ const ResumePreview = () => {
 
           <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-600 sm:px-3 sm:py-1.5 sm:text-xs dark:text-emerald-400">
             <CheckCircle2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            ATS 99.9%
+            ATS ready
           </div>
         </div>
 

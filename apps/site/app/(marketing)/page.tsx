@@ -46,7 +46,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: `Free AI Resume, Cover Letter & Portfolio Maker | ${siteConfig.shortName}`,
   description:
-    "Build ATS-friendly resumes, cover letters and live web portfolios in minutes. Privacy-first, local-first storage, open-core, and no login required.",
+    "Build ATS-friendly resumes, cover letters and web portfolios, free and with no login. Local-first and open-core. Portfolio publishing opens at launch.",
 
   openGraph: {
     title: `Free AI Resumes, Cover Letters & Web Portfolios | ${siteConfig.shortName}`,
@@ -96,35 +96,28 @@ const howToSchema = {
   "@type": "HowTo",
   name: "How to Build an ATS Resume & Web Portfolio with VeriWorkly",
   description:
-    "Learn how to build a professional, ATS-friendly resume and web portfolio in 4 simple steps without signing up.",
+    "Build a professional, ATS-friendly resume in 3 steps, without signing up. These are the same 3 steps shown on the page.",
 
   step: [
     {
       "@type": "HowToStep",
       position: 1,
-      name: "Launch the Studio",
-      text: "Open the VeriWorkly Studio editor at app.veriworkly.com. No account is required to start.",
+      name: "Import or write your Master Profile",
+      text: "Open the VeriWorkly Studio at app.veriworkly.com (no account needed) and write your career history, or upload an existing resume or LinkedIn PDF, into one private, editable Master Profile.",
       url: siteConfig.links.app,
     },
     {
       "@type": "HowToStep",
       position: 2,
-      name: "Choose a Template",
-      text: "Select an ATS-optimized resume template or a web portfolio layout.",
-      url: `${siteConfig.url}/templates`,
-    },
-    {
-      "@type": "HowToStep",
-      position: 3,
-      name: "Enter Your Experience",
-      text: "Fill in your details, or import your experience from LinkedIn or GitHub straight into your Master Profile.",
+      name: "Target the job description",
+      text: "Paste the role you want. The AI pulls relevant accomplishments from your Master Profile and formats bullet points with impact metrics.",
       url: `${siteConfig.url}/how-it-works`,
     },
     {
       "@type": "HowToStep",
-      position: 4,
-      name: "Export or Publish",
-      text: "Download your resume as an ATS-ready PDF, or in any of six formats, all free and unwatermarked. Portfolio publishing on your own subdomain opens at launch.",
+      position: 3,
+      name: "Export and apply",
+      text: "Download an ATS-ready PDF, or any of six formats, all free and unwatermarked. Portfolio publishing on your own subdomain opens at launch.",
       url: `${siteConfig.url}/templates`,
     },
   ],

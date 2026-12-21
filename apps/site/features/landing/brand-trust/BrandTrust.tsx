@@ -8,7 +8,7 @@ const BrandTrust = () => {
 
       <div className="mx-auto flex max-w-350 flex-col items-center gap-y-4 px-6 md:px-8">
         <span className="text-[10px] font-black tracking-[0.25em] text-zinc-400 uppercase select-none dark:text-zinc-500">
-          Backed by core tech stack
+          Built with
         </span>
 
         <div className="w-full overflow-hidden">

@@ -44,7 +44,8 @@ export const IngestionSection = () => (
         <h3 className={`mt-8 ${TYPE.title}`}>For engineers and contributors</h3>
         <p className="text-muted mt-3 max-w-lg text-base leading-7 text-pretty">
           Connect GitHub to import your most recently updated repositories with their primary
-          language, description, topics and star count.
+          language, description, topics and star count. The free plan allows one import every 24
+          hours, from your own account.
         </p>
         <p className="mt-4 max-w-lg text-base leading-7 text-pretty">
           We request no write, commit or SSH access. GitHub shows you the exact scopes on its
@@ -83,11 +84,13 @@ export const IngestionSection = () => (
         <p className="text-muted mt-3 max-w-lg text-base leading-7 text-pretty">
           Export your LinkedIn profile data and import it in seconds. Experience, education,
           certifications and skills become structured entries, and informal bullets become clear
-          achievements.
+          achievements. LinkedIn import is AI-parsed, so it spends AI credits (on sale at launch);
+          without a paid plan it runs at most once every 30 days.
         </p>
         {/* The pasted text goes to the server and a third-party model; this copy must match the privacy policy, never claim client-side. */}
         <p className="mt-4 max-w-lg text-base leading-7 text-pretty">
-          Parsed on our servers by an AI model, then discarded. Not used for training.
+          Parsed on our servers by a third-party AI model. Our AI provider&apos;s terms say API data
+          is not used for training; we can&apos;t verify that ourselves.
         </p>
       </article>
     </div>

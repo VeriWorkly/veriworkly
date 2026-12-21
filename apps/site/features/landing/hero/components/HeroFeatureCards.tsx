@@ -46,7 +46,7 @@ export const HeroFeatureCards = () => {
 
           <div className="flex items-center justify-between text-xs text-gray-500 sm:text-sm">
             <span>Score: 85/100</span>
-            <span className="font-medium text-blue-600 dark:text-blue-400">Top 15%</span>
+            <span className="font-medium text-blue-600 dark:text-blue-400">Example</span>
           </div>
         </div>
 
@@ -160,7 +160,7 @@ export const HeroFeatureCards = () => {
             </div>
 
             <div className="text-base font-bold text-blue-600 sm:text-lg dark:text-blue-400">
-              +2,405
+              Example
             </div>
           </div>
 
@@ -252,7 +252,7 @@ export const HeroFeatureCards = () => {
               </span>
 
               <span className="text-xs font-bold text-green-600 sm:text-sm dark:text-green-400">
-                99.9%
+                Passed
               </span>
             </div>
 

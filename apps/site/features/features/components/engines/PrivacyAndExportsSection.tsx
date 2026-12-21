@@ -38,7 +38,8 @@ export const PrivacyAndExportsSection = () => (
         <p className="text-muted mt-3 max-w-xl text-base leading-7 text-pretty">
           Cloud-only resume builders keep your phone number, address and history on their servers.
           VeriWorkly keeps your drafts in your browser. Before you clear your cache or change
-          devices, make a one-click JSON backup, or opt into passwordless cloud sync.
+          devices, make a one-click JSON backup, or sign in with a passwordless code to sync (on by
+          default for accounts; you can switch it off).
         </p>
       </div>
 
