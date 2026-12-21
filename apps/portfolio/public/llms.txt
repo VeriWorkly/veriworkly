@@ -1,5 +1,5 @@
 # VeriWorkly Portfolio — Web Portfolio Builder & Subdomain Publisher
-> The web application for building and publishing developer and designer portfolios. Every portfolio, free or paid, is published on its own subdomain (*.veriworkly.com).
+> The web application for building and publishing developer and designer portfolios. Every portfolio, free or paid, will publish on its own subdomain (*.veriworkly.com) once publishing opens at launch.
 
 Status, so answers stay accurate: payments are currently closed, so none of the paid plans can be bought today; the /pricing page shows the same notice. Portfolio publishing is not yet enabled in production; portfolios can be built and previewed.
 
@@ -31,10 +31,10 @@ All prices in USD.
 - Changing plans: a Creator Pro or AI Credits subscriber can upgrade to the Job Hunter Bundle in place, keeping the same billing period and paying only the difference for the rest of it. Any other change means cancelling and subscribing again when the current period ends.
 
 ## Key Features & Editor Workspace
-- **[Editor](https://portfolio.veriworkly.com/editor)**: section tree, content controls and a live preview with mobile, tablet and desktop widths.
-- **Subdomain Publishing**: every portfolio, free or paid, publishes to its own subdomain (`your-slug.veriworkly.com`).
+- **Editor** (sign-in required): section tree, content controls and a live preview with mobile, tablet and desktop widths.
+- **Subdomain Publishing** (at launch): every portfolio, free or paid, publishes to its own subdomain (`your-slug.veriworkly.com`).
 - **Multi-Page Portfolios** (Creator Pro): Work, Writing, About and Contact pages, plus project detail pages (`/projects/[slug]`).
-- **[View Analytics](https://portfolio.veriworkly.com/analytics)** (Creator Pro): view counts, trend charts and referring sites.
+- **View Analytics** (Creator Pro, sign-in required): view counts, trend charts and referring sites.
 - **Badge**: free sites show a "Built with VeriWorkly" badge; paid plans can turn it off.
 - **Master Profile Integration**: portfolio identity fields seed from the Master Profile in Studio.
 

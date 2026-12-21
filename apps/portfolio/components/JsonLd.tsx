@@ -1,7 +1,3 @@
-// Escaping `<` prevents a `</script>` breakout if the serialized data ever
-// contains untrusted content (user-authored names/bios/links). Centralized
-// here so every JSON-LD block gets it — previously only one call site
-// remembered to escape and the rest didn't.
 /** Home > ... > page, as a BreadcrumbList. `path` is from the site root; "/" is home. */
 export function breadcrumbList(siteUrl: string, trail: { name: string; path: string }[]) {
   return {
@@ -16,6 +12,10 @@ export function breadcrumbList(siteUrl: string, trail: { name: string; path: str
   };
 }
 
+// Escaping `<` prevents a `</script>` breakout if the serialized data ever
+// contains untrusted content (user-authored names/bios/links). Centralized
+// here so every JSON-LD block gets it — previously only one call site
+// remembered to escape and the rest didn't.
 export function JsonLd({ data }: { data: unknown }) {
   return (
     <script
