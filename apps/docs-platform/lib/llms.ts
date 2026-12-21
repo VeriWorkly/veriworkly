@@ -180,7 +180,7 @@ Base URL: \`https://api.veriworkly.com/api/v1\` (local development: \`http://loc
    - *Allowed scopes*: \`user:read\`, \`user:write\`, \`resume:read\`, \`resume:write\`, \`roadmap:read\`, \`changelog:read\`, \`github:read\`, \`ai:write\`. A key missing a route's required scope receives \`403\`.
 2. **Session Cookies**: Better Auth HTTP-only cookie, named \`veriworkly-auth.session_token\` locally and \`__Secure-veriworkly-auth.session_token\` in production. Honoured only for whitelisted first-party origins.
 
-Only \`GET /health\` and \`GET /health/ready\` are open to unauthenticated callers. Endpoints described as "public" (public portfolios, public share links, roadmap, changelog, GitHub stats) need no logged-in user but still require an API key or a whitelisted first-party origin, and return \`401\` without one.
+Endpoints that need neither a key nor a session: \`GET /health\`, \`GET /health/ready\`, \`POST /affiliates/click\` and \`GET /affiliates/leaderboard\` (while the affiliate program is on), the Better Auth routes under \`/auth/*\`, and \`POST /contact\`. Everything else, including endpoints described as "public" (public portfolios, public share links, roadmap, changelog, GitHub stats), requires an API key or a whitelisted first-party origin and returns \`401\` without one.
 
 ### Standard Response Envelope
 Every \`/api/v1\` endpoint returns a standardized JSON envelope:
@@ -195,7 +195,7 @@ List endpoints use offset pagination. Page size defaults to 20 and is capped at 
 ## API Directory (${counts.paths} paths, ${counts.operations} operations, ${counts.schemas} schemas, ${counts.tags} tags)
 ${apiDirectory(siteUrl, spec, apiPages)}
 
-Not part of this reference: \`/api/v1/admin/*\` (admin console), \`/api/v1/stats/admin/*\` (admin telemetry dashboard), and \`/api/v1/contact\` (contact form intake) are internal surfaces.
+Not part of this reference: \`/api/v1/admin/*\` (admin console) and \`/api/v1/stats/admin/*\` (admin telemetry dashboard) are internal surfaces.
 
 ## API Reference Guides
 ${sectionsMarkdown(siteUrl, guides)}

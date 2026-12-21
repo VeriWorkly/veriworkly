@@ -22,12 +22,12 @@ export const DocsHero = () => {
             id="docs-hero-heading"
             className="text-foreground text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl"
           >
-            The Architecture of <span className="text-accent">Career Tech.</span>
+            VeriWorkly <span className="text-accent">documentation</span>
           </h1>
 
           <p className="text-muted max-w-2xl text-base leading-8 md:text-lg">
-            Deep dive into our privacy-first engine, explore the API specs, and learn how we&apos;re
-            redefining professional identity with local-first engineering.
+            VeriWorkly is a free, privacy-first resume, cover letter and portfolio builder. These
+            docs cover using the product, the open-source ATS engine on npm, and the REST API.
           </p>
 
           <div className="flex flex-wrap items-center justify-start gap-4">

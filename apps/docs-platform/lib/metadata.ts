@@ -6,6 +6,8 @@ type PageMetadata = {
   title: string;
   /** Overrides `title` in `<title>` only, where two pages would otherwise share one. */
   metaTitle?: string;
+  /** Keeps the page out of search; the sitemap drops it too. */
+  noindex?: boolean;
   description?: string;
   /** Path from the site root, e.g. `/docs/api-keys`. */
   path: string;
@@ -44,6 +46,7 @@ export function metaDescription(text: string) {
 export function pageMetadata({
   title,
   metaTitle,
+  noindex,
   description,
   path,
   image,
@@ -57,6 +60,7 @@ export function pageMetadata({
     // template is not appended to it (titles stay within 60 characters).
     title: metaTitle ? { absolute: metaTitle } : title,
     description: summary,
+    ...(noindex && { robots: { index: false, follow: true } }),
     alternates: { canonical: url },
     openGraph: {
       type: "article",

@@ -4,7 +4,11 @@ import { defineDocs, defineConfig } from "fumadocs-mdx/config";
 import lastModified from "fumadocs-mdx/plugins/last-modified";
 
 // `metaTitle` replaces `title` in `<title>` where two pages would otherwise share one.
-const schema = pageSchema.extend({ metaTitle: z.string().optional() });
+// `noindex` keeps a page reachable but out of search and the sitemap (the legal pointer stubs).
+const schema = pageSchema.extend({
+  metaTitle: z.string().optional(),
+  noindex: z.boolean().optional(),
+});
 
 // Every page is kept as Markdown for /llms-full.txt and /ats-engine/llms-full.txt.
 export const docs = defineDocs({

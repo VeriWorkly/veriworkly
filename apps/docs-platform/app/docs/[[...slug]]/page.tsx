@@ -78,6 +78,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   return pageMetadata({
     title: page.data.title,
     metaTitle: page.data.metaTitle,
+    noindex: page.data.noindex,
     description: page.data.description,
     path: page.url,
     image: ogImagePath("docs", page.slugs),
