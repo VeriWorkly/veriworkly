@@ -78,3 +78,6 @@ AI-REGULATORY-POSTURE.md
 /seo/
 # Per-app audit notes and SEO data snapshots stay local
 apps/*/audit/
+
+# SEO audit working notes (local only)
+seo-audit/
