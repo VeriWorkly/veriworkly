@@ -338,7 +338,7 @@ export const COMPETITORS: Competitor[] = [
       },
     ],
     matrix: {
-      loginRequired: "Required (free signup)",
+      loginRequired: "Not stated",
       localFirst: false,
       openSource: false,
       freePlan: "2 documents, 1 page each",
@@ -367,11 +367,6 @@ export const COMPETITORS: Competitor[] = [
         question: "Can I export a Word file from Novoresume?",
         answer:
           "Novoresume's site lists PDF downloads and does not list Word (DOCX) export. VeriWorkly lets you download in PDF, Word (.docx), Markdown, HTML, plain text and JSON.",
-      },
-      {
-        question: "Do I have to sign up to use Novoresume?",
-        answer:
-          "Novoresume says no credit card is needed; we have not re-checked whether you can edit before creating an account. VeriWorkly works immediately in your browser with no login.",
       },
     ],
   },

@@ -60,8 +60,8 @@ const PricingHero = ({
           <div className="border-border border-t pt-6">
             {paymentsBlocked && (
               <p className="bg-card border-border mb-5 rounded-2xl border px-4 py-3 text-base font-semibold">
-                Payments open at launch. Everything in the free plan works today; the paid plans
-                below can&apos;t be bought yet.
+                The editor, exports and ATS checks work today; publishing and paid plans open at
+                launch.
               </p>
             )}
             <p className="text-muted max-w-md text-base leading-7">
@@ -79,13 +79,6 @@ const PricingHero = ({
             <CurrencyToggle className="mt-6" />
           </div>
         </div>
-
-        {paymentsBlocked ? (
-          <div className="mt-8 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm font-bold text-amber-800 dark:text-amber-300">
-            Payments are currently not accepted during this phase. All core document building
-            features are free to use.
-          </div>
-        ) : null}
 
         <div role="alert" aria-live="assertive">
           {error ? (
