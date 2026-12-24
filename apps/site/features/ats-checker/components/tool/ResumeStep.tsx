@@ -62,6 +62,7 @@ export function ResumeStep({
         <button
           type="button"
           onClick={() => setMode("upload")}
+          aria-pressed={mode === "upload"}
           className={`focus-visible:ring-accent/40 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none ${
             mode === "upload" ? "bg-foreground text-background" : "text-muted hover:text-foreground"
           }`}
@@ -71,6 +72,7 @@ export function ResumeStep({
         <button
           type="button"
           onClick={() => setMode("paste")}
+          aria-pressed={mode === "paste"}
           className={`focus-visible:ring-accent/40 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none ${
             mode === "paste" ? "bg-foreground text-background" : "text-muted hover:text-foreground"
           }`}
