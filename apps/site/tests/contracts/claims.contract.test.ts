@@ -459,3 +459,32 @@ describe("privacy, pricing and ambassador copy match the server", () => {
     }
   });
 });
+
+describe("competitor facts are re-checked at least every 90 days (CP-9)", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+
+  it("every competitor has a real checkedOn date, not in the future and under 90 days old", () => {
+    const now = Date.now();
+
+    for (const competitor of COMPETITORS) {
+      const checked = Date.parse(`${competitor.checkedOn}T00:00:00Z`);
+
+      expect(Number.isNaN(checked), `${competitor.id}: checkedOn is not a date`).toBe(false);
+      expect(checked, `${competitor.id}: checkedOn is in the future`).toBeLessThanOrEqual(now);
+      expect(
+        now - checked,
+        `${competitor.id} was last checked ${competitor.checkedOn}. Re-check ${competitor.sources.pricing}, fix any changed facts in competitors.ts, then update checkedOn.`,
+      ).toBeLessThanOrEqual(90 * DAY);
+    }
+  });
+
+  it("every pricing source is an https page on the competitor's own domain", () => {
+    for (const competitor of COMPETITORS) {
+      const source = new URL(competitor.sources.pricing);
+      const home = new URL(competitor.website).hostname.replace(/^www\./, "");
+
+      expect(source.protocol, competitor.id).toBe("https:");
+      expect(source.hostname.replace(/^www\./, ""), competitor.id).toBe(home);
+    }
+  });
+});

@@ -5,7 +5,13 @@ import { PageSection } from "@/components/marketing/PageLayout";
 import MatrixValueCell from "../shared/MatrixValueCell";
 import CompareCaveatNote from "../shared/CompareCaveatNote";
 
-import { COMPETITORS, SNAPSHOT_ROWS, VERIWORKLY_MATRIX, VERIWORKLY_PRICE } from "../../data";
+import {
+  COMPETITORS,
+  OLDEST_CHECK,
+  SNAPSHOT_ROWS,
+  VERIWORKLY_MATRIX,
+  VERIWORKLY_PRICE,
+} from "../../data";
 
 /** Every cell comes from the competitor data; never keep a hand-typed copy here, it drifts. */
 const CompareQuickMatrix = () => (
@@ -77,7 +83,7 @@ const CompareQuickMatrix = () => (
       </table>
     </div>
 
-    <CompareCaveatNote className="mt-6" />
+    <CompareCaveatNote checkedOn={OLDEST_CHECK} className="mt-6" />
   </PageSection>
 );
 

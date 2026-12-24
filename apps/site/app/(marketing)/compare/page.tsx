@@ -15,7 +15,8 @@ import {
   CompareHubPicker,
   CompareQuickMatrix,
   CompareDifferences,
-  PRICING_VERIFIED_AT,
+  OLDEST_CHECK,
+  formatCheckedOn,
 } from "@/features/compare";
 import { ogPageImage } from "@/features/og/cards";
 
@@ -105,7 +106,7 @@ const ComparePage = () => {
             {new Intl.ListFormat("en", { type: "conjunction" }).format(
               COMPETITORS.map((competitor) => competitor.name),
             )}
-            , checked against each provider&apos;s own pages in {PRICING_VERIFIED_AT}.
+            , checked against each provider&apos;s own pages on {formatCheckedOn(OLDEST_CHECK)}.
           </>
         }
         aside={

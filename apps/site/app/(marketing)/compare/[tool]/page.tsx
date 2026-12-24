@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 
-import { COMPETITORS, getCompetitor } from "@/features/compare/data/competitors";
-import { PRICES_CHECKED } from "@/features/compare/data/featureMatrix";
+import { COMPETITORS, formatCheckedOn, getCompetitor } from "@/features/compare/data/competitors";
 import CompareClosing from "@/features/compare/components/shared/CompareClosing";
 import CompareHighlights from "@/features/compare/components/detail/CompareHighlights";
 import CompareScoreboard from "@/features/compare/components/shared/CompareScoreboard";
@@ -12,11 +11,12 @@ import CompareFAQSection from "@/features/compare/components/shared/CompareFAQSe
 import FeatureMatrixTable from "@/features/compare/components/shared/FeatureMatrixTable";
 import ComparePricingSection from "@/features/compare/components/detail/ComparePricingSection";
 import CompareDeepDiveSection from "@/features/compare/components/detail/CompareDeepDiveSection";
+import CompareSwitchingSection from "@/features/compare/components/detail/CompareSwitchingSection";
 
 import { siteConfig } from "@/config/site";
 
 import { jsonLdScriptProps } from "@/utils/json-ld";
-import { appRef, webSiteRef } from "@/utils/schema";
+import { appRef, organizationRef, personRef, webSiteRef } from "@/utils/schema";
 import { buildPageMetadata } from "@/utils/metadata";
 import { compareDescription, compareTitle } from "@/features/compare/data/metadata";
 
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/compare/${competitor.id}`,
 
     title: compareTitle(competitor.name),
-    description: compareDescription(competitor.name),
+    description: compareDescription(competitor),
 
     ogTitle: `VeriWorkly vs ${competitor.name}: Features & Pricing Compared`,
     ogDescription: competitor.verdict,
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `${competitor.name} ATS checker alternative`,
       "free resume builder no watermark",
       // The year the comparison was last checked, not the build year, so it cannot claim a year nobody checked.
-      `best resume builder ${PRICES_CHECKED.year}`,
+      `best resume builder ${competitor.checkedOn.slice(0, 4)}`,
     ],
   });
 }
@@ -102,6 +102,10 @@ const CompareToolPage = async ({ params }: PageProps) => {
     url: pageUrl,
     isPartOf: webSiteRef,
     mainEntity: appRef,
+    // The day the competitor's facts were last checked, not the build date.
+    dateModified: competitor.checkedOn,
+    author: personRef,
+    publisher: organizationRef,
   };
 
   const faqSchema =
@@ -155,17 +159,21 @@ const CompareToolPage = async ({ params }: PageProps) => {
               Start building free
             </LandingButton>
             <a
-              href={competitor.website}
+              href={competitor.sources.pricing}
               target="_blank"
               rel="noopener noreferrer"
               className="group text-muted hover:text-foreground focus-visible:ring-accent/40 inline-flex h-12 items-center gap-2 rounded-full px-2 text-base font-semibold transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none"
             >
-              Visit {competitor.name}
+              {competitor.name}&apos;s pricing
               <ExternalLink
                 aria-hidden="true"
                 className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
+            <p className="text-muted w-full text-sm">
+              By {siteConfig.creator} · Checked {formatCheckedOn(competitor.checkedOn)} · We make
+              VeriWorkly
+            </p>
           </div>
         }
       >
@@ -185,6 +193,7 @@ const CompareToolPage = async ({ params }: PageProps) => {
       </PageSection>
 
       <ComparePricingSection competitor={competitor} />
+      <CompareSwitchingSection competitor={competitor} />
       <CompareFAQSection competitor={competitor} />
 
       <CompareClosing

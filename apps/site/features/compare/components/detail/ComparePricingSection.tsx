@@ -4,7 +4,7 @@ import { PageSection, TYPE } from "@/components/marketing/PageLayout";
 
 import CompareCaveatNote from "../shared/CompareCaveatNote";
 
-import { PRICES_CHECKED } from "../../data/featureMatrix";
+import { formatCheckedOn } from "../../data/competitors";
 import { type Competitor } from "../../types";
 
 interface ComparePricingSectionProps {
@@ -24,8 +24,22 @@ const VERIWORKLY_PRICING_PILLARS = [
 export const ComparePricingSection = ({ competitor }: ComparePricingSectionProps) => (
   <PageSection
     id="pricing"
-    title={`${competitor.name} pricing in ${PRICES_CHECKED.year}.`}
-    lede={`${competitor.name} prices as published on its own site, checked in ${PRICES_CHECKED.month} ${PRICES_CHECKED.year}, beside VeriWorkly. Subscriptions are optional, and no per-download fees hide in the small print.`}
+    title={`${competitor.name} pricing in ${competitor.checkedOn.slice(0, 4)}.`}
+    lede={
+      <>
+        {competitor.name} prices as published on{" "}
+        <a
+          href={competitor.sources.pricing}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4"
+        >
+          its own site
+        </a>
+        , checked {formatCheckedOn(competitor.checkedOn)}, beside VeriWorkly. Subscriptions are
+        optional, and no per-download fees hide in the small print.
+      </>
+    }
   >
     <div className="grid gap-6 lg:grid-cols-2">
       <article className="bg-card reveal flex flex-col rounded-3xl p-7 lg:p-9">
@@ -75,7 +89,11 @@ export const ComparePricingSection = ({ competitor }: ComparePricingSectionProps
       </div>
     </div>
 
-    <CompareCaveatNote competitorName={competitor.name} className="mt-8" />
+    <CompareCaveatNote
+      checkedOn={competitor.checkedOn}
+      competitorName={competitor.name}
+      className="mt-8"
+    />
   </PageSection>
 );
 

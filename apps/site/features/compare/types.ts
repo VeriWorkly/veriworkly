@@ -42,6 +42,12 @@ export interface Competitor {
   initials: string;
   color: string;
   website: string;
+  /** ISO date the prices and features below were last checked on the competitor's own pages. */
+  checkedOn: string;
+  /** Where the prices were checked: linked beside them, and from the hero. */
+  sources: { pricing: string };
+  /** The page's meta description, without the date (added from checkedOn): at most 134 characters. */
+  metaDescription: string;
   positioning: string;
   verdict: string;
   bestForCompetitor: string;
