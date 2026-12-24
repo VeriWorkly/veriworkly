@@ -36,6 +36,8 @@ interface BuildPageMetadataOptions {
 
   /** A filtered view of another page (the roadmap status tabs) points its canonical there instead. */
   canonicalPath?: string;
+  /** The main copy lives on another VeriWorkly host (portfolio templates): an absolute URL. */
+  canonicalUrl?: string;
 }
 
 /** Next does not deep-merge openGraph/twitter from the root layout, so every field a page needs is set here explicitly. */
@@ -126,7 +128,9 @@ export function buildPageMetadata(options: BuildPageMetadataOptions): Metadata {
       ? { alternates: { canonical: null } }
       : {
           alternates: {
-            canonical: options.canonicalPath ? `${siteConfig.url}${options.canonicalPath}` : url,
+            canonical:
+              options.canonicalUrl ??
+              (options.canonicalPath ? `${siteConfig.url}${options.canonicalPath}` : url),
           },
         }),
   };

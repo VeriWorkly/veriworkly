@@ -4,6 +4,7 @@ import type { TemplateDetails } from "../data/template-details";
 import type { TemplateSummary } from "@/templates/catalog/templates";
 
 import { premiumBadge, templatesShell } from "../constants";
+import { siteConfig } from "@/config/site";
 
 const TemplateDetailHero = ({
   template,
@@ -25,8 +26,7 @@ const TemplateDetailHero = ({
         ) : null}
 
         <h1 className="mt-7 max-w-6xl text-[clamp(3.8rem,8vw,7.5rem)] leading-none font-bold tracking-tighter wrap-normal">
-          <span className="sr-only">{template.name} Portfolio Template: </span>
-          {template.name} is built for {template.audience.toLowerCase()}.
+          {template.name} portfolio template for {template.audience.toLowerCase()}.
         </h1>
       </div>
 
@@ -43,6 +43,17 @@ const TemplateDetailHero = ({
             </span>
           ))}
         </div>
+
+        <p className="text-ink-2/62 mt-5 text-sm leading-7">
+          The same profile also fills{" "}
+          <a
+            href={`${siteConfig.links.main}/templates`}
+            className="text-ink font-bold underline underline-offset-4"
+          >
+            resume and cover letter templates
+          </a>
+          .
+        </p>
       </div>
     </header>
   );

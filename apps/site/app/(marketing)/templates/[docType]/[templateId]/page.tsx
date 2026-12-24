@@ -68,6 +68,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     imageWidth: shareImage.width,
     imageHeight: shareImage.height,
     keywords: [template.name, ...template.tags, `${template.documentTypeLabel} template`],
+    // The portfolio app has the live template and its own page; this one points search there (O-7).
+    ...(template.documentType === "portfolio-website" && {
+      canonicalUrl: buildEditorUrl(template),
+    }),
   });
 }
 

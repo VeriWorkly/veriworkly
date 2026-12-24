@@ -176,11 +176,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     }));
 
-  const templateDetailRoutes = templateSummaries.map((template) => ({
-    url: `${siteConfig.url}/templates/${template.documentType}/${template.id}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  }));
+  // Portfolio template pages canonicalise to the portfolio app, which lists them in its own sitemap.
+  const templateDetailRoutes = templateSummaries
+    .filter((template) => template.documentType !== "portfolio-website")
+    .map((template) => ({
+      url: `${siteConfig.url}/templates/${template.documentType}/${template.id}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    }));
 
   const [roadmapEntries, changelogLastModified, changelogEntries] = await fetchDynamicEntries();
 
