@@ -11,12 +11,13 @@ import {
 import { siteConfig } from "@/config/site";
 import { jsonLdScriptProps } from "@/utils/json-ld";
 import { buildPageMetadata } from "@/utils/metadata";
+import { webSiteRef } from "@/utils/schema";
 
 import { FRAME, PageHero, TYPE } from "@/components/marketing/PageLayout";
 
 import TemplateExplorer from "@/features/templates/TemplateExplorer";
 import { toCardData } from "@/features/templates/cardFields";
-import { templatesHeading } from "@/features/templates/utils";
+import { buildEditorUrl, getTemplateHref, templatesHeading } from "@/features/templates/utils";
 import { ogPageImage } from "@/features/og/cards";
 import { BLOG_GUIDES, type BlogGuide } from "@/config/blog-guides";
 import { FurtherReading } from "@/components/marketing/FurtherReading";
@@ -87,11 +88,39 @@ const TemplatesByDocumentTypePage = async ({ params }: PageProps) => {
     ],
   };
 
+  const hubUrl = `${siteConfig.url}/templates/${docType}`;
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${hubUrl}#page`,
+    url: hubUrl,
+    name: docTypeData.pluralLabel,
+    description: docTypeData.seoDescription,
+    isPartOf: webSiteRef,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: templates.map((template, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: template.name,
+        // Portfolio templates' canonical page is on the portfolio app.
+        url:
+          template.documentType === "portfolio-website"
+            ? buildEditorUrl(template)
+            : `${siteConfig.url}${getTemplateHref(template)}`,
+      })),
+    },
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScriptProps(breadcrumbSchema)}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdScriptProps(collectionSchema)}
       />
 
       <PageHero

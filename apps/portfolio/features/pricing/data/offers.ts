@@ -125,7 +125,7 @@ export function aggregateOffer(url: string) {
     priceCurrency: "USD",
     lowPrice: Math.min(...prices).toFixed(2),
     highPrice: Math.max(...prices).toFixed(2),
-    offerCount: String(PRICING_OFFERS.length),
+    offerCount: PRICING_OFFERS.length,
     offers: PRICING_OFFERS.map((offer) => toSchemaOffer(offer, url, PAYMENTS_BLOCKED)),
   };
 }

@@ -60,6 +60,7 @@ export default function PricingPage() {
     "@type": "Product",
     name: "VeriWorkly Portfolio",
     description,
+    image: `${siteConfig.url}/og/pricing-page-og.png`,
     brand: { "@type": "Brand", name: "VeriWorkly" },
     offers: aggregateOffer(pageUrl),
   };
