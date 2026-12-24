@@ -260,7 +260,8 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
     alternates: {
       canonical: postUrl,
-      types: feedAlternates,
+      // The same post as Markdown, served by app/llms.md.
+      types: { ...feedAlternates, "text/markdown": `${postUrl}.md` },
     },
 
     openGraph: {

@@ -102,7 +102,7 @@ const howToSchema = {
       "@type": "HowToStep",
       position: 1,
       name: "Import or write your Master Profile",
-      text: "Open the VeriWorkly Studio at app.veriworkly.com (no account needed) and write your career history, or upload an existing resume or LinkedIn PDF, into one private, editable Master Profile.",
+      text: "Open the VeriWorkly Studio at app.veriworkly.com (no account needed) and write your career history into one private, editable Master Profile, or import it from a LinkedIn profile PDF or your GitHub repositories.",
       url: siteConfig.links.app,
     },
     {

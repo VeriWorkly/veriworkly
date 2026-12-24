@@ -56,13 +56,14 @@ const pricingSchema = {
   name: siteConfig.name,
   description: siteConfig.description,
   url: pageUrl,
+  image: pageOgImage,
   brand: organizationRef,
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "USD",
     lowPrice: Math.min(...offerPrices).toFixed(2),
     highPrice: Math.max(...offerPrices).toFixed(2),
-    offerCount: String(PRICING_OFFERS.length),
+    offerCount: PRICING_OFFERS.length,
     offers: PRICING_OFFERS.map((offer) => toSchemaOffer(offer, pageUrl, PAYMENTS_BLOCKED)),
   },
 };

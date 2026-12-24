@@ -61,7 +61,11 @@ export function pageMetadata({
     title: metaTitle ? { absolute: metaTitle } : title,
     description: summary,
     ...(noindex && { robots: { index: false, follow: true } }),
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      // The same page as Markdown, served by app/llms.md.
+      ...(!noindex && { types: { "text/markdown": `${url}.md` } }),
+    },
     openGraph: {
       type: "article",
       url,

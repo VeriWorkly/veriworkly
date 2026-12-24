@@ -85,11 +85,20 @@ describe("every page's metadata", () => {
         expect(robotsText(page.metadata)).not.toMatch(/noindex|"index":false/);
       });
 
-      it("keeps the feed links its alternates would otherwise drop", () => {
-        expect(Object.keys(page.metadata.alternates?.types ?? {})).toEqual([
+      it("keeps the feed links its alternates would otherwise drop, and a post links its Markdown", () => {
+        const isPost = page.path !== "" && page.path !== "/archive";
+        const types = page.metadata.alternates?.types ?? {};
+
+        expect(Object.keys(types)).toEqual([
           "application/rss+xml",
           "application/atom+xml",
+          ...(isPost ? ["text/markdown"] : []),
         ]);
+        if (isPost) {
+          expect((types as Record<string, string>)["text/markdown"]).toBe(
+            `${siteConfig.url}${page.path}.md`,
+          );
+        }
       });
     });
   }

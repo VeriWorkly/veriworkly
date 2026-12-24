@@ -75,6 +75,10 @@ const publicRoutes = [
     url: `${siteConfig.url}/compare`,
     changeFrequency: "monthly" as const,
     priority: 0.75,
+    // The hub changes whenever any comparison is re-checked.
+    lastModified: COMPETITORS.map((competitor) => competitor.checkedOn)
+      .sort()
+      .at(-1),
   },
 
   {
@@ -176,11 +180,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     }));
 
-  const templateDetailRoutes = templateSummaries.map((template) => ({
-    url: `${siteConfig.url}/templates/${template.documentType}/${template.id}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  }));
+  // Portfolio template pages canonicalise to the portfolio app, which lists them in its own sitemap.
+  const templateDetailRoutes = templateSummaries
+    .filter((template) => template.documentType !== "portfolio-website")
+    .map((template) => ({
+      url: `${siteConfig.url}/templates/${template.documentType}/${template.id}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    }));
 
   const [roadmapEntries, changelogLastModified, changelogEntries] = await fetchDynamicEntries();
 
@@ -210,6 +217,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteConfig.url}/compare/${competitor.id}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
+    lastModified: competitor.checkedOn,
   }));
 
   const changelogIndexRoute = {

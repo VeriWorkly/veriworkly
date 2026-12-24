@@ -1,9 +1,11 @@
 import type { TemplateDetails } from "@/features/templates/data/template-details";
+// The catalog, not the registry: the registry's loaders would pull every template's fonts into
+// pages that only list templates (P-1).
 import {
   type PrivateTemplateId,
-  type TemplateRegistryEntry,
-  templatesRegistry,
-} from "@/template-library/registry";
+  type TemplateCatalogEntry,
+  templatesCatalog,
+} from "@/template-library/catalog";
 
 export type TemplateId = PrivateTemplateId;
 
@@ -19,10 +21,9 @@ export interface TemplateSummary {
 }
 
 export const templates: TemplateSummary[] = (
-  Object.entries(templatesRegistry) as [TemplateId, TemplateRegistryEntry][]
+  Object.entries(templatesCatalog) as [TemplateId, TemplateCatalogEntry][]
 )
-  // Listed field by field: the loader and design stay behind, since a function cannot be passed
-  // to a client component.
+  // Listed field by field: the design stays behind (it is served through templateDetails).
   .map(([id, entry]) => ({
     id,
     name: entry.name,
@@ -35,13 +36,13 @@ export const templates: TemplateSummary[] = (
   }));
 
 export function isTemplateId(value: string): value is TemplateId {
-  return value in templatesRegistry;
+  return value in templatesCatalog;
 }
 
 export function isPremiumTemplate(templateId: string): boolean {
-  return Boolean(templatesRegistry[templateId as TemplateId]?.isPremium);
+  return Boolean(templatesCatalog[templateId as TemplateId]?.isPremium);
 }
 
 export const templateDetails: Record<TemplateId, TemplateDetails> = Object.fromEntries(
-  Object.entries(templatesRegistry).map(([id, entry]) => [id, entry.design]),
+  Object.entries(templatesCatalog).map(([id, entry]) => [id, entry.design]),
 ) as unknown as Record<TemplateId, TemplateDetails>;

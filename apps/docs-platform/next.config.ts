@@ -51,10 +51,24 @@ const nextConfig: NextConfig = {
         source: "/og/:section(docs|ats-engine|api)/:slug*",
         headers: [{ key: "Cache-Control", value: ogImageCache }],
       },
+      {
+        source: "/:tree(docs|ats-engine|api-reference)/:path*.md",
+        headers: [{ key: "Cache-Control", value: textCache }],
+      },
       ...textFiles.map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: textCache }],
       })),
+    ];
+  },
+  // Every page's Markdown at its own URL plus `.md` (`/docs.md`, `/docs/faq.md`).
+  async rewrites() {
+    return [
+      { source: "/:tree(docs|ats-engine|api-reference).md", destination: "/llms.md/:tree" },
+      {
+        source: "/:tree(docs|ats-engine|api-reference)/:path*.md",
+        destination: "/llms.md/:tree/:path*",
+      },
     ];
   },
   async redirects() {

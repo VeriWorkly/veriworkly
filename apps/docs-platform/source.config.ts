@@ -3,6 +3,8 @@ import { pageSchema } from "fumadocs-core/source/schema";
 import { defineDocs, defineConfig } from "fumadocs-mdx/config";
 import lastModified from "fumadocs-mdx/plugins/last-modified";
 
+import { lastEdited } from "./lib/git-dates";
+
 // `metaTitle` replaces `title` in `<title>` where two pages would otherwise share one.
 // `noindex` keeps a page reachable but out of search and the sitemap (the legal pointer stubs).
 const schema = pageSchema.extend({
@@ -26,5 +28,5 @@ export const engine = defineDocs({
   docs: { schema, postprocess: { includeProcessedMarkdown: true } },
 });
 
-// Git commit dates, for the sitemap.
-export default defineConfig({ plugins: [lastModified()] });
+// Git commit dates for the sitemap, skipping commits that only reformatted content.
+export default defineConfig({ plugins: [lastModified({ versionControl: lastEdited })] });

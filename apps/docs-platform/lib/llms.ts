@@ -223,3 +223,34 @@ export function findOperation(
   const operation = openApiOperations(spec).find((op) => op.operationId === operationId);
   return operation && { method: operation.method, route: operation.route };
 }
+
+export type MarkdownPage = {
+  url: string;
+  data: {
+    title: string;
+    description?: string;
+    _openapi?: unknown;
+    getText: (type: "processed") => Promise<string>;
+  };
+};
+
+/** One page as Markdown, for /llms-full.txt and the page's own `.md` URL. */
+export async function pageMarkdown(
+  page: MarkdownPage,
+  siteUrl: string,
+  spec: OpenApiSpec,
+  transform: (text: string) => string = (text) => text,
+) {
+  const { data } = page;
+  const header = `# ${data.title}\n\nSource: ${siteUrl}${page.url}\n\n`;
+  const description = data.description ? `${data.description.trim()}\n\n` : "";
+
+  // An operation page's body is only the playground component; the spec holds the operation.
+  if (data._openapi) {
+    const operation = findOperation(spec, page.url.split("/").at(-1)!);
+    const line = operation ? `\`${operation.method} ${operation.route}\`\n\n` : "";
+    return `${header}${line}${description}`.trimEnd();
+  }
+
+  return `${header}${description}${transform(await data.getText("processed"))}`.trimEnd();
+}

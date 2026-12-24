@@ -16,6 +16,7 @@ const IntervalToggle = ({ value, onChange, savings }: IntervalToggleProps) => {
               : "text-muted hover:text-foreground"
           }`}
           key={interval}
+          aria-pressed={value === interval}
           onClick={() => onChange(interval)}
           type="button"
         >

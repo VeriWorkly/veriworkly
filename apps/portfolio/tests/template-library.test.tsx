@@ -10,7 +10,7 @@ import AtelierTemplate from "@/template-library/atelier/AtelierTemplate";
 import CipherTemplate from "@/template-library/cipher/CipherTemplate";
 import NimbusTemplate from "@/template-library/nimbus/NimbusTemplate";
 import SignalTemplate from "@/template-library/signal/SignalTemplate";
-import { templatesRegistry } from "@/template-library/registry";
+import { templateLoaders } from "@/template-library/registry";
 import { createDefaultPortfolio, demoPortfolio, portfolioSectionTypes } from "@/lib/portfolio";
 import type { PortfolioProject } from "@/template-library/types";
 import { templates } from "@/templates/catalog/templates";
@@ -21,12 +21,12 @@ import * as detail from "@/app/(platform)/templates/[id]/page";
 
 /**
  * CI cannot read the private template repo, so it builds against
- * scripts/mock-template-library.mjs, whose registry says "Mock". The content
+ * scripts/mock-template-library.mjs, whose catalog says "Mock". The content
  * assertions below only mean something against the real templates, so they
  * run locally (and anywhere the submodule is checked out) and skip on the mock.
  */
 const IS_MOCK_LIBRARY = readFileSync(
-  fileURLToPath(new URL("../template-library/registry.ts", import.meta.url)),
+  fileURLToPath(new URL("../template-library/catalog.ts", import.meta.url)),
   "utf8",
 ).includes("Mock");
 
@@ -35,7 +35,7 @@ const IS_MOCK_LIBRARY = readFileSync(
  *
  * `portfolio-contract.test.tsx` renders Signal and Atelier only, so Nimbus and
  * Cipher — the two *premium* templates — had no test rendering them at all.
- * The table below is asserted against `templatesRegistry` so a fifth template
+ * The table below is asserted against `templateLoaders` so a fifth template
  * cannot be added without either being covered here or failing this suite.
  */
 const TEMPLATES = {
@@ -51,7 +51,7 @@ const entries = Object.entries(TEMPLATES) as Array<
 
 describe("template library — registry coverage", () => {
   it("exercises every template the registry exposes", () => {
-    expect(Object.keys(TEMPLATES).sort()).toEqual(Object.keys(templatesRegistry).sort());
+    expect(Object.keys(TEMPLATES).sort()).toEqual(Object.keys(templateLoaders).sort());
   });
 });
 

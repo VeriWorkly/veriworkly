@@ -59,7 +59,7 @@ const InteractiveProcess = () => {
       id: "01",
       title: "Import or write your Master Profile",
       description:
-        "Upload your existing resume or LinkedIn PDF. VeriWorkly organizes your complete career history into one private, editable profile.",
+        "Write your career history, or import it from a LinkedIn profile PDF or your GitHub. VeriWorkly keeps it in one private, editable profile.",
       icon: Database,
       visual: <Step1Visual />,
     },

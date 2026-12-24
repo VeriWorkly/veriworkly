@@ -196,31 +196,27 @@ export function initials(name: string) {
 
 fs.writeFileSync(path.join(templateLibPath, "types.ts"), typesContent);
 
-// Registry
-const registryContent = `import type { ComponentType } from "react";
-import type { PortfolioProject } from "./types";
-import type { TemplateDetails } from "../features/templates/data/template-details";
+// Catalog (data only) and registry (loaders), split like the real library so pages that list
+// templates do not import the loaders.
+const catalogContent = `import type { TemplateDetails } from "../features/templates/data/template-details";
 
 import { design as signalDesign } from "./signal/design";
 import { design as atelierDesign } from "./atelier/design";
 import { design as nimbusDesign } from "./nimbus/design";
 import { design as cipherDesign } from "./cipher/design";
 
-export type TemplateComponent = ComponentType<{ project: PortfolioProject }>;
-
-export interface TemplateRegistryEntry {
+export interface TemplateCatalogEntry {
   name: string;
   note: string;
   mood: string;
   audience: string;
   strengths: string[];
   image: string;
-  loader: () => Promise<{ default: TemplateComponent }>;
   design: TemplateDetails;
   isPremium?: boolean;
 }
 
-export const templatesRegistry = {
+export const templatesCatalog = {
   signal: {
     name: "Signal",
     note: "Mock signal note",
@@ -229,7 +225,6 @@ export const templatesRegistry = {
     strengths: ["Mock signal strengths"],
     image: "/templates/signal-template-preview.png",
     isPremium: false,
-    loader: () => import("./signal/SignalTemplate"),
     design: signalDesign,
   },
   atelier: {
@@ -240,7 +235,6 @@ export const templatesRegistry = {
     strengths: ["Mock atelier strengths"],
     image: "/templates/atelier-template-preview.png",
     isPremium: false,
-    loader: () => import("./atelier/AtelierTemplate"),
     design: atelierDesign,
   },
   nimbus: {
@@ -251,7 +245,6 @@ export const templatesRegistry = {
     strengths: ["Mock nimbus strengths"],
     image: "/templates/nimbus-template-preview.png",
     isPremium: true,
-    loader: () => import("./nimbus/NimbusTemplate"),
     design: nimbusDesign,
   },
   cipher: {
@@ -262,20 +255,33 @@ export const templatesRegistry = {
     strengths: ["Mock cipher strengths"],
     image: "/templates/cipher-template-preview.png",
     isPremium: true,
-    loader: () => import("./cipher/CipherTemplate"),
     design: cipherDesign,
   },
-} satisfies Record<string, TemplateRegistryEntry>;
+} satisfies Record<string, TemplateCatalogEntry>;
 
-export type PrivateTemplateId = keyof typeof templatesRegistry;
-
-export const templateLoaders = Object.fromEntries(
-  Object.entries(templatesRegistry).map(([id, entry]) => [id, entry.loader])
-) as Record<PrivateTemplateId, () => Promise<{ default: TemplateComponent }>>;
+export type PrivateTemplateId = keyof typeof templatesCatalog;
 
 export function hasPrivateTemplate(id: string): id is PrivateTemplateId {
-  return id in templatesRegistry;
+  return id in templatesCatalog;
 }
+`;
+
+fs.writeFileSync(path.join(templateLibPath, "catalog.ts"), catalogContent);
+
+const registryContent = `import type { ComponentType } from "react";
+import type { PortfolioProject } from "./types";
+import type { PrivateTemplateId } from "./catalog";
+
+export { hasPrivateTemplate, type PrivateTemplateId } from "./catalog";
+
+export type TemplateComponent = ComponentType<{ project: PortfolioProject }>;
+
+export const templateLoaders = {
+  signal: () => import("./signal/SignalTemplate"),
+  atelier: () => import("./atelier/AtelierTemplate"),
+  nimbus: () => import("./nimbus/NimbusTemplate"),
+  cipher: () => import("./cipher/CipherTemplate"),
+} satisfies Record<PrivateTemplateId, () => Promise<{ default: TemplateComponent }>>;
 `;
 
 fs.writeFileSync(registryFilePath, registryContent);

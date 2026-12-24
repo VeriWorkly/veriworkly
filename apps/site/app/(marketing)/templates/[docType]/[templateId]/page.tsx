@@ -68,6 +68,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     imageWidth: shareImage.width,
     imageHeight: shareImage.height,
     keywords: [template.name, ...template.tags, `${template.documentTypeLabel} template`],
+    // The portfolio app has the live template and its own page; this one points search there (O-7).
+    ...(template.documentType === "portfolio-website" && {
+      canonicalUrl: buildEditorUrl(template),
+    }),
   });
 }
 
@@ -142,12 +146,14 @@ const TemplateDetailPage = async ({ params }: PageProps) => {
   const creativeWorkSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "@id": `${siteConfig.url}/templates/${docType}/${templateId}#template`,
     name: `${template.name} ${template.documentTypeLabel} Template`,
     description: template.seo.description,
     url: `${siteConfig.url}/templates/${docType}/${templateId}`,
     creator: organizationRef,
     isPartOf: webSiteRef,
     image: `${siteConfig.url}${template.previewImage}`,
+    thumbnailUrl: `${siteConfig.url}${template.previewImage}`,
     audience: { "@type": "Audience", audienceType: template.audience.join(", ") },
   };
 

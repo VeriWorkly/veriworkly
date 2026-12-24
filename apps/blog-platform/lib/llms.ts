@@ -109,18 +109,15 @@ function faqMarkdown(faq: BlogPost["data"]["faq"]): string {
   return `\n\n### Frequently asked questions\n\n${items.join("\n\n")}`;
 }
 
-export async function buildLlmsFull(): Promise<string> {
-  const articles: string[] = [];
+/** One post as Markdown: in /llms-full.txt under `##`, and alone at `/<slug>.md` under `#`. */
+export async function postArticle(post: BlogPost, heading = "##"): Promise<string> {
+  const { title, description, date, updated, faq, category } = post.data;
+  const body = await postMarkdown(post);
+  const dates = updated
+    ? `Published ${isoDay(date)}, updated ${isoDay(updated)}`
+    : `Published ${isoDay(date)}`;
 
-  for (const [category, posts] of postsByCategory()) {
-    for (const post of posts) {
-      const { title, description, date, updated, faq } = post.data;
-      const body = await postMarkdown(post);
-      const dates = updated
-        ? `Published ${isoDay(date)}, updated ${isoDay(updated)}`
-        : `Published ${isoDay(date)}`;
-
-      articles.push(`## ${title}
+  return `${heading} ${title}
 
 URL: ${postUrl(post)}
 Category: ${category}
@@ -129,8 +126,14 @@ ${dates}
 > ${description}
 
 ${body}${faqMarkdown(faq)}
-`);
-    }
+`;
+}
+
+export async function buildLlmsFull(): Promise<string> {
+  const articles: string[] = [];
+
+  for (const [, posts] of postsByCategory()) {
+    for (const post of posts) articles.push(await postArticle(post));
   }
 
   return `${header()}

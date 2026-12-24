@@ -8,7 +8,6 @@ import FAQList from "@/features/landing/faq/FAQList";
 import MetricsProofBar from "@/features/landing/metrics-proof/MetricsProofBar";
 import CompareHubPicker from "@/features/compare/components/hub/CompareHubPicker";
 import { COMPETITORS } from "@/features/compare/data/competitors";
-import { PRICES_CHECKED, PRICING_VERIFIED_AT } from "@/features/compare/data/featureMatrix";
 import { buildChangelogHref } from "@/features/changelog/utils/changelog-utils";
 
 /** Landing sections that need no browser state stay server components, and the copy beside them stays true (W-096, W-121, W-122, W-135..W-140). */
@@ -125,9 +124,10 @@ describe("compare hub picker", () => {
     expect(html).not.toContain("aria-live");
   });
 
-  it("the verified date has one source", () => {
-    expect(PRICING_VERIFIED_AT).toBe(`${PRICES_CHECKED.month} ${PRICES_CHECKED.year}`);
-    expect(read("features/compare/data/competitors.ts")).not.toMatch(/PRICES_CHECKED =/);
+  it("the checked date has one source per competitor", () => {
+    expect(read("features/compare/data/featureMatrix.ts")).not.toMatch(
+      /PRICES_CHECKED|VERIFIED_AT/,
+    );
   });
 });
 

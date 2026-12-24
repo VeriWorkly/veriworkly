@@ -82,7 +82,7 @@ describe("structured data offers", () => {
   );
 
   it("lists every offer with annual plans priced per year", () => {
-    expect(offerCount).toBe(String(PRICING_OFFERS.length));
+    expect(offerCount).toBe(PRICING_OFFERS.length);
     expect(lowPrice).toBe("0.00");
     expect(highPrice).toBe("143.88");
 

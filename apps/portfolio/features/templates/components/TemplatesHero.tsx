@@ -16,7 +16,7 @@ const TemplatesHero = () => {
             </p>
 
             <h1 className="text-ink mt-8 max-w-5xl text-[clamp(3.5rem,9vw,7.6rem)] leading-none font-bold tracking-tighter">
-              <span className="sr-only">VeriWorkly Portfolio Templates: </span>
+              <span className="sr-only">Portfolio website templates: </span>
               Choose the site your work deserves.
             </h1>
           </div>

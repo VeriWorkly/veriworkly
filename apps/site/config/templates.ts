@@ -110,13 +110,13 @@ export const documentTypeSummaries: DocumentTypeSummary[] = [
     label: "Portfolio Website",
     pluralLabel: "Portfolio Website Templates",
     description:
-      "Live website templates for personal portfolios. Generate portfolio copy with AI, customize design layouts, and publish on a subdomain.",
+      "Live website templates for personal portfolios. Generate portfolio copy with AI, customize layouts, and publish on a subdomain at launch.",
     href: "/templates/portfolio-website",
     status: "available",
     cta: "Explore Portfolio Templates",
     seoTitle: "AI Portfolio Website Templates | VeriWorkly",
     seoDescription:
-      "Browse VeriWorkly portfolio website templates with built-in AI copywriting support, hosted subdomain publishing, and live previews.",
+      "Browse VeriWorkly portfolio website templates with built-in AI copywriting, live previews, and subdomain publishing at launch.",
     highlights: ["AI portfolio copywriter", "Hosted subdomain", "Live website previews"],
   },
 ];
@@ -163,7 +163,7 @@ export const templateSummaries: TemplateSummary[] = [
       },
       {
         title: "Publish controls",
-        description: "The same content can be published with subdomain and SEO settings.",
+        description: "At launch, the same content publishes with subdomain and SEO settings.",
         items: ["Subdomain", "Meta title", "Social description"],
       },
     ],
@@ -175,7 +175,7 @@ export const templateSummaries: TemplateSummary[] = [
     seo: {
       title: "Signal AI Portfolio Template | VeriWorkly Personal Website",
       description:
-        "Use the Signal template and privacy-first AI copywriter to publish a proof-first professional portfolio on a VeriWorkly subdomain.",
+        "Use the Signal template and privacy-first AI copywriter to build a proof-first professional portfolio, published on a VeriWorkly subdomain at launch.",
     },
   },
 
@@ -232,7 +232,7 @@ export const templateSummaries: TemplateSummary[] = [
     seo: {
       title: "Atelier AI Portfolio Template | VeriWorkly Editorial Website",
       description:
-        "Use the Atelier template and built-in AI copywriting tools to create an editorial personal portfolio with hosted publishing.",
+        "Use the Atelier template and built-in AI copywriting tools to create an editorial personal portfolio, with hosted publishing at launch.",
     },
   },
 
@@ -295,7 +295,7 @@ export const templateSummaries: TemplateSummary[] = [
     seo: {
       title: "Nimbus AI Portfolio Template | VeriWorkly Editorial Developer Website",
       description:
-        "Use the Nimbus template and privacy-first AI copywriter to publish a brutalist-editorial developer portfolio with kinetic typography on a VeriWorkly subdomain.",
+        "Use the Nimbus template and privacy-first AI copywriter to build a brutalist-editorial developer portfolio with kinetic typography, published at launch.",
     },
   },
 
@@ -352,7 +352,7 @@ export const templateSummaries: TemplateSummary[] = [
     seo: {
       title: "Cipher AI Portfolio Template | VeriWorkly Interactive Terminal Website",
       description:
-        "Use the Cipher template to publish an interactive CLI terminal portfolio with real commands and autocomplete on a VeriWorkly subdomain.",
+        "Use the Cipher template to build an interactive CLI terminal portfolio with real commands and autocomplete, published at launch.",
     },
   },
 

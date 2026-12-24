@@ -1,7 +1,10 @@
 import Image from "next/image";
 
-/** A plain loading state for the marketing pages: no made-up progress or status lines. */
-export default function RootLoading() {
+/**
+ * Previews are fetched per request, so they keep a loading state. The marketing pages are static
+ * and have none, so their HTML is not streamed into a hidden div.
+ */
+export default function PreviewLoading() {
   return (
     <div
       className="bg-paper flex min-h-screen items-center justify-center p-6"

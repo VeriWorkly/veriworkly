@@ -64,10 +64,12 @@ describe("data-driven titles", () => {
   });
 
   it("every comparison title and description fits without being cut", () => {
-    for (const { name } of COMPETITORS) {
+    for (const competitor of COMPETITORS) {
+      const { name } = competitor;
       expect(compareTitle(name)).not.toContain("…");
       expect(compareTitle(name).length).toBeLessThanOrEqual(TITLE_MAX);
-      expect(compareDescription(name)).not.toContain("…");
+      expect(compareDescription(competitor), name).not.toContain("…");
+      expect(compareDescription(competitor).length, name).toBeLessThanOrEqual(DESCRIPTION_MAX);
     }
   });
 

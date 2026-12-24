@@ -33,6 +33,8 @@ interface PageHeroProps {
   before?: ReactNode;
   children?: ReactNode;
   className?: string;
+  /** A loading skeleton passes "p", so the page it stands in for keeps the only h1. */
+  headingAs?: "h1" | "p";
 }
 
 export function PageHero({
@@ -43,6 +45,7 @@ export function PageHero({
   before,
   children,
   className,
+  headingAs: Heading = "h1",
 }: PageHeroProps) {
   return (
     <section className={cn("border-border border-b pt-28 pb-16 lg:pt-36 lg:pb-20", className)}>
@@ -50,7 +53,7 @@ export function PageHero({
         {before ? <div className="mb-8">{before}</div> : null}
 
         <div className="grid items-end gap-8 lg:grid-cols-[1.25fr_.75fr] lg:gap-14">
-          <h1 className={cn("min-w-0 text-balance", TYPE.display)}>
+          <Heading className={cn("min-w-0 text-balance", TYPE.display)}>
             <span className="block">{title}</span>
             {/* Block spans render on separate lines but extract as "VeriWorklyvs" without a space. */}
             {highlight ? (
@@ -59,7 +62,7 @@ export function PageHero({
                 <span className="text-accent block">{highlight}</span>
               </>
             ) : null}
-          </h1>
+          </Heading>
 
           <div className="border-border hero-rise min-w-0 border-t pt-6">
             <p className={cn("text-muted max-w-md", TYPE.lede)}>{lede}</p>

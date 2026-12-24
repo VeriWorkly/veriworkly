@@ -8,6 +8,10 @@ export const COMPETITORS: Competitor[] = [
     initials: "RZ",
     color: "#0EA5E9",
     website: "https://www.rezi.ai",
+    checkedOn: "2026-12-21",
+    sources: { pricing: "https://www.rezi.ai/pricing" },
+    metaDescription:
+      "Rezi caps free users at 3 PDF downloads and needs an account to save. VeriWorkly: unlimited free downloads, no login to start.",
     positioning:
       "Rezi is an ATS resume builder built around the Rezi Score, grading your resume against job postings to find missing keywords.",
     verdict:
@@ -104,6 +108,10 @@ export const COMPETITORS: Competitor[] = [
     initials: "TL",
     color: "#14B8A6",
     website: "https://www.tealhq.com",
+    checkedOn: "2026-12-21",
+    sources: { pricing: "https://www.tealhq.com/pricing" },
+    metaDescription:
+      "Teal pairs a job tracker with its builder; deeper keyword matching is in Teal+. VeriWorkly: free ATS checks, local-first, no login.",
     positioning:
       "Teal is a job-search tracker and resume builder with a browser extension that saves job postings from LinkedIn, Indeed, and other job boards.",
     verdict:
@@ -193,6 +201,10 @@ export const COMPETITORS: Competitor[] = [
     initials: "KR",
     color: "#F97316",
     website: "https://www.kickresume.com",
+    checkedOn: "2026-12-21",
+    sources: { pricing: "https://www.kickresume.com/en/pricing/" },
+    metaDescription:
+      "Kickresume's free plan has 4 basic templates; Premium adds more and AI. VeriWorkly: free export in 6 formats, no account to start.",
     positioning:
       "Kickresume is a template-focused resume, cover letter, and website builder with thousands of sample bullet points and hired examples.",
     verdict:
@@ -290,6 +302,10 @@ export const COMPETITORS: Competitor[] = [
     initials: "NV",
     color: "#6366F1",
     website: "https://novoresume.com",
+    checkedOn: "2026-12-21",
+    sources: { pricing: "https://novoresume.com/page/pricing" },
+    metaDescription:
+      "Novoresume's free PDFs are one page with its branding. VeriWorkly: multi-page resumes, no branding, 6 export formats, all free.",
     positioning:
       "Novoresume is a minimalist, template-driven resume builder built for clean layouts and strict single-page resumes.",
     verdict:
@@ -378,6 +394,10 @@ export const COMPETITORS: Competitor[] = [
     initials: "ZT",
     color: "#EC4899",
     website: "https://zety.com",
+    checkedOn: "2026-12-21",
+    sources: { pricing: "https://zety.com/help-center/subscription" },
+    metaDescription:
+      "Zety's free plan downloads only plain text; a formatted PDF needs a paid trial. VeriWorkly: free PDF and Word downloads, no card.",
     positioning:
       "Zety is a step-by-step guided resume and cover letter wizard aimed at first-time job seekers, with pre-written bullet suggestions.",
     verdict:
@@ -472,6 +492,10 @@ export const COMPETITORS: Competitor[] = [
     initials: "EN",
     color: "#8B5CF6",
     website: "https://enhancv.com",
+    checkedOn: "2026-12-21",
+    sources: { pricing: "https://enhancv.com/pricing/" },
+    metaDescription:
+      "Enhancv's free plan adds its branding to exports; Pro is $39 a month. VeriWorkly: unwatermarked exports and ATS checks for free.",
     positioning:
       "Enhancv is a design-focused resume builder featuring modern layouts, personal branding sections, and real-time writing tips.",
     verdict:
@@ -559,6 +583,18 @@ export const COMPETITORS: Competitor[] = [
     ],
   },
 ];
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "21 Dec 2026" from an ISO date, read as UTC so the server's time zone cannot shift the day. */
+export function formatCheckedOn(iso: string) {
+  const date = new Date(`${iso}T00:00:00Z`);
+
+  return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+/** The oldest check across every competitor: the most a page about all of them may claim. */
+export const OLDEST_CHECK = COMPETITORS.map((competitor) => competitor.checkedOn).sort()[0]!;
 
 export function getCompetitor(id: string): Competitor | undefined {
   return COMPETITORS.find((competitor) => competitor.id.toLowerCase() === id.toLowerCase());
