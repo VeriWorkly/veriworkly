@@ -26,7 +26,16 @@ every portfolio.
 You can start building without an account: no login required. Signing in adds optional cloud sync
 and share links.
 
-![VeriWorkly Banner](/og/landing-page-og.png)
+{/* The largest element on /docs: load it first, not lazily (P-6). */}
+
+<img
+  src="/og/landing-page-og.png"
+  alt="VeriWorkly Banner"
+  width={1200}
+  height={630}
+  loading="eager"
+  fetchPriority="high"
+/>
 
 ---
 
