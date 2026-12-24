@@ -126,8 +126,14 @@ describe("site-wide metadata", () => {
       ...walk(path.join(appRoot, "lib"), /\.tsx?$/),
       ...walk(path.join(appRoot, "content"), /\.mdx?$/),
     ];
-    // The metadata helper turns the flag into robots, the page passes it, the sitemap drops it.
-    const plumbing = ["lib/metadata.ts", "app/docs/[[...slug]]/page.tsx", "app/sitemap.ts"];
+    // The metadata helper turns the flag into robots, the page passes it, the sitemap and the
+    // Markdown copies drop it.
+    const plumbing = [
+      "lib/metadata.ts",
+      "app/docs/[[...slug]]/page.tsx",
+      "app/sitemap.ts",
+      "app/llms.md/[...path]/route.ts",
+    ];
     const setters = files
       .filter((file) => /noindex|index:\s*false/i.test(fs.readFileSync(file, "utf8")))
       .map(rel)
