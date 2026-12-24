@@ -75,6 +75,10 @@ const publicRoutes = [
     url: `${siteConfig.url}/compare`,
     changeFrequency: "monthly" as const,
     priority: 0.75,
+    // The hub changes whenever any comparison is re-checked.
+    lastModified: COMPETITORS.map((competitor) => competitor.checkedOn)
+      .sort()
+      .at(-1),
   },
 
   {
@@ -213,6 +217,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteConfig.url}/compare/${competitor.id}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
+    lastModified: competitor.checkedOn,
   }));
 
   const changelogIndexRoute = {
