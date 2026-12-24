@@ -163,7 +163,9 @@ describe("site-wide metadata", () => {
   });
 
   it("the sitemap's dates come from git, through the last-modified plugin", () => {
-    expect(read("source.config.ts")).toMatch(/plugins: \[lastModified\(\)\]/);
+    expect(read("source.config.ts")).toMatch(
+      /plugins: \[lastModified\(\{ versionControl: lastEdited \}\)\]/,
+    );
     expect(read("app/sitemap.ts")).toMatch(/lastModified: page\.data\.lastModified/);
   });
 });
