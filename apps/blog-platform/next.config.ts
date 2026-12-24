@@ -41,7 +41,12 @@ const nextConfig: NextConfig = {
       { source: "/.well-known/agent.json", headers: textCache },
       { source: "/rss.xml", headers: textCache },
       { source: "/atom.xml", headers: textCache },
+      { source: "/:slug.md", headers: textCache },
     ];
+  },
+  // Every post's Markdown at its URL plus `.md`; pricing.md is a public file and wins.
+  async rewrites() {
+    return [{ source: "/:slug.md", destination: "/llms.md/:slug" }];
   },
   async redirects() {
     return [
