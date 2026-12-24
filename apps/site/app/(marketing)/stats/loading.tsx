@@ -7,6 +7,7 @@ const StatsLoading = () => (
     </p>
 
     <PageHero
+      headingAs="p"
       title="Development,"
       highlight="in the open."
       lede="Every public issue and pull request on the VeriWorkly GitHub board, synced on our server and filtered here without hiding anything."

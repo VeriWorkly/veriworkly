@@ -19,6 +19,12 @@ export const HeroHeader = () => {
           <HeroBadge />
 
           <h1 className="pointer-events-auto flex flex-col items-center text-center text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.9] font-semibold tracking-tighter">
+            {/* The category in the heading itself, for search; the slogan stays the visual line. */}
+            <span className="mb-6 block text-sm font-semibold tracking-[0.2em] text-gray-500 uppercase sm:text-base dark:text-gray-400">
+              Free resume, cover letter &amp; portfolio builder
+              <span className="sr-only">: </span>
+            </span>
+
             <span className="block text-gray-400 dark:text-gray-600">The future</span>
 
             <span className="block text-gray-400 dark:text-gray-600">of your career</span>
