@@ -3,6 +3,10 @@ import { getPublishedPortfolio } from "@/lib/published-portfolio";
 
 type Params = { params: Promise<{ username: string }> };
 
+// Per request, never at build time (the build would call the API for a placeholder name). The
+// fetch inside getPublishedPortfolio carries its own cache window.
+export const dynamic = "force-dynamic";
+
 const escapeXml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
