@@ -41,6 +41,22 @@ export function looksLikeStaticAssetPath(path: string) {
   return /\.[a-zA-Z0-9]+$/.test(lastSegment);
 }
 
+/** Platform files a published site must not serve. */
+export const PLATFORM_ONLY_FILES = new Set([
+  "/llms.txt",
+  "/llms-full.txt",
+  "/pricing.md",
+  "/.well-known/agent.json",
+]);
+
+/** The published site a host belongs to (alice.veriworkly.com is "alice"), or null. */
+export function publishedSiteName(hostname: string) {
+  if (hostname.endsWith(".veriworkly.com")) return hostname.replace(".veriworkly.com", "");
+  if (hostname.endsWith(".localhost")) return hostname.replace(".localhost", "");
+
+  return null;
+}
+
 export default function proxy(request: NextRequest) {
   const hostname = (request.headers.get("host") ?? "").split(":")[0];
 
@@ -64,6 +80,16 @@ export default function proxy(request: NextRequest) {
     }
   }
 
+  const username = isPlatformHost ? null : publishedSiteName(hostname);
+
+  // A published site answers for itself: its own robots and sitemap, and none of the platform's
+  // machine-readable files, which describe portfolio.veriworkly.com, not this person (T-4).
+  if (username) {
+    if (path === "/robots.txt" || path === "/sitemap.xml")
+      return NextResponse.rewrite(new URL(`/portfolios/${username}${path}`, request.url));
+    if (PLATFORM_ONLY_FILES.has(path)) return new NextResponse("Not found", { status: 404 });
+  }
+
   if (path.startsWith("/_next") || path.startsWith("/api") || looksLikeStaticAssetPath(path))
     return NextResponse.next();
 
@@ -74,12 +100,6 @@ export default function proxy(request: NextRequest) {
       ? NextResponse.rewrite(new URL(`/portfolios/${match[1]}${match[2]}`, request.url))
       : NextResponse.next();
   }
-
-  const username = hostname.endsWith(".veriworkly.com")
-    ? hostname.replace(".veriworkly.com", "")
-    : hostname.endsWith(".localhost")
-      ? hostname.replace(".localhost", "")
-      : null;
 
   return username
     ? NextResponse.rewrite(new URL(`/portfolios/${username}${path}`, request.url))

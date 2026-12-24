@@ -142,3 +142,33 @@ describe("proxy middleware — routing rewrites", () => {
     expect(response.headers.get("x-middleware-rewrite")).toBeNull();
   });
 });
+
+describe("proxy middleware — a published site's machine-readable files (T-4)", () => {
+  it("routes robots.txt and sitemap.xml to the site's own handlers", () => {
+    for (const file of ["/robots.txt", "/sitemap.xml"]) {
+      const response = proxy(requestTo(`https://alice.veriworkly.com${file}`));
+      expect(response.headers.get("x-middleware-rewrite")).toContain(`/portfolios/alice${file}`);
+    }
+  });
+
+  it("does not serve the platform's llms.txt, llms-full.txt, pricing.md or agent.json", () => {
+    for (const file of ["/llms.txt", "/llms-full.txt", "/pricing.md", "/.well-known/agent.json"]) {
+      const response = proxy(requestTo(`https://alice.veriworkly.com${file}`));
+      expect(response.status, file).toBe(404);
+    }
+  });
+
+  it("leaves the platform host's own files alone", () => {
+    for (const file of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/.well-known/agent.json"]) {
+      const response = proxy(requestTo(`https://portfolio.veriworkly.com${file}`));
+      expect(response.status, file).toBe(200);
+      expect(response.headers.get("x-middleware-rewrite"), file).toBeNull();
+    }
+  });
+
+  it("still serves a published site's static assets", () => {
+    const response = proxy(requestTo("https://alice.veriworkly.com/veriworkly-logo.png"));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-middleware-rewrite")).toBeNull();
+  });
+});
